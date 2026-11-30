@@ -3,536 +3,751 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CPS 3440 Project</title>
-
+  <meta name="description" content="CPS 3440 project comparing sorting algorithms using video game sales data.">
+  <title>Video Game Sales | CPS 3440</title>
   <style>
-    /* ===== Theme colors for the website*/
-    /*Note: Hi to anyone who is reading this, its me 3rd time making websties with html,
-    I made more updated website from my previous ones, simple but enought to looks nice,
-    thanks for reading!.*/
+    /* Our original navy / teal website colors, with a cleaner layout. */
     :root {
-      --bg: #F1F5F9;
-      --surface: #FFFFFF;
-      --text: #334155;
-      --heading: #16324F;
-      --link: #075985;
-      --border: #E2E8F0;
-      --muted: #64748B;
-      --accent: #FBBF24;
-      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      color-scheme: light;
+      --bg: #f3f6fa;
+      --surface: #fff;
+      --soft: #eef3f8;
+      --text: #36475b;
+      --heading: #162c45;
+      --muted: #617388;
+      --border: #dfe7f0;
+      --navy: #16324f;
+      --navy-deep: #0b1f36;
+      --teal: #12827d;
+      --gold: #e9b451;
+      --link: #096a7d;
+      --shadow: 0 15px 42px rgba(13, 38, 67, 0.055);
     }
-
     :root[data-theme="dark"] {
-      --bg: #0B1220;
-      --surface: #131D30;
-      --text: #CBD5E1;
-      --heading: #E2E8F0;
-      --link: #7DD3FC;
-      --border: #26364F;
-      --muted: #94A3B8;
-      --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+      --bg: #0b1321;
+      --surface: #131f31;
+      --soft: #192a40;
+      --text: #c6d4e3;
+      --heading: #f4f8fd;
+      --muted: #a6b8ca;
+      --border: #2a4058;
+      --navy: #16324f;
+      --navy-deep: #0b1f36;
+      --teal: #36beb3;
+      --gold: #f0be61;
+      --link: #83dce0;
+      --shadow: 0 15px 42px rgba(0, 0, 0, .18);
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+    a { color: var(--link); }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .skip-link { position: absolute; left: 10px; top: -60px; padding: 10px 14px; background: white; z-index: 200; }
+    .skip-link:focus { top: 10px; }
+    .container { max-width: 1140px; margin: auto; padding: 0 26px; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .topbar-inner { display: flex; align-items: center; gap: 22px; min-height: 72px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--heading); flex: none; }
+    .brand-mark { display: grid; place-items: center; height: 34px; width: 34px; background: var(--navy); border-radius: 10px; color: white; font-size: 12px; font-weight: 800; letter-spacing: -.6px; }
+    .brand-label { font-weight: 750; letter-spacing: -.3px; font-size: 15px; }
+    .brand-label small { display: block; color: var(--muted); font-weight: 500; font-size: 11px; letter-spacing: .06em; line-height: 1.1; }
+    nav { display: flex; align-items: center; gap: 2px; white-space: nowrap; overflow: auto; scrollbar-width: none; flex: 1; }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { padding: 10px 11px; font-size: 13px; font-weight: 650; text-decoration: none; color: var(--muted); border-radius: 7px; }
+    nav a:hover, nav a.active { color: var(--heading); background: var(--soft); }
+    .theme-button { flex: none; border: 1px solid var(--border); color: var(--heading); background: var(--surface); padding: 8px 11px; border-radius: 9px; cursor: pointer; font: inherit; font-weight: 650; font-size: 12px; }
+    #progress { height: 3px; width: 0; background: var(--gold); }
+    main { padding-bottom: 24px; }
+    .hero { margin-top: 26px; color: white; background: linear-gradient(125deg, #18395c, #0d223b 70%); position: relative; overflow: hidden; border-radius: 19px; box-shadow: 0 20px 45px rgba(4, 25, 48, .15); }
+    .hero::before { content: ""; position: absolute; width: 370px; height: 370px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; top: -210px; right: -40px; box-shadow: 0 0 0 65px rgba(255,255,255,.018), 0 0 0 130px rgba(255,255,255,.02); }
+    .hero-inner { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; padding: 59px 54px 54px; }
+    .eyebrow { font-size: 12px; letter-spacing: .13em; font-weight: 800; text-transform: uppercase; }
+    .eyebrow.light { color: #eec36c; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 { font-size: clamp(35px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -2.25px; font-weight: 790; margin: 15px 0 20px; max-width: 550px; }
+    .hero-lead { font-size: 17px; line-height: 1.6; color: #dbe6f2; max-width: 470px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { border: 1px solid #f7f9fc; background: white; color: #18324d; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; text-decoration: none; font-size: 14px; font-weight: 750; transition: transform .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.secondary { background: transparent; color: white; border-color: rgba(255,255,255,.45); }
+    .hero-chart { align-self: center; border: 1px solid rgba(255,255,255,.16); border-radius: 15px; background: rgba(255,255,255,.075); padding: 22px 23px 24px; }
+    .chart-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: #eff5fa; margin-bottom: 23px; }
+    .chart-heading strong { font-size: 14px; }
+    .chart-heading span { font-size: 11px; color: #c6d6e7; }
+    .rank-row { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(30px,1fr) 56px; align-items: center; gap: 10px; margin-bottom: 17px; font-size: 11px; }
+    .rank-row:last-child { margin-bottom: 0; }
+    .rank-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f3f8fb; }
+    .rank-name b { color: #eabd61; margin-right: 4px; }
+    .rank-graph { height: 8px; background: rgba(255,255,255,.13); border-radius: 20px; overflow: hidden; }
+    .rank-graph > span { display: block; height: 100%; background: linear-gradient(90deg, #4ec7b1, #f0be61); border-radius: inherit; }
+    .rank-row strong { text-align: right; color: white; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .chart-foot { color: #abbfd1; margin-top: 18px; font-size: 11px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 15px; margin: 18px 0 34px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); padding: 19px 22px; border-radius: 12px; }
+    .stat strong { display: block; color: var(--heading); letter-spacing: -.9px; font-weight: 790; font-size: 28px; line-height: 1.3; }
+    .stat span { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .section { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 34px 38px; margin: 18px 0; box-shadow: var(--shadow); }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; padding-bottom: 14px; }
+    .section h2 { color: var(--heading); font-size: 24px; line-height: 1.25; letter-spacing: -.65px; margin: 0; }
+    .section-kicker { color: var(--muted); font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .section p { max-width: 810px; margin-bottom: 12px; }
+    .section p:last-child { margin-bottom: 0; }
+    .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .detail-box { background: var(--soft); border: 1px solid var(--border); padding: 18px 20px; border-radius: 12px; }
+    .detail-box strong { color: var(--heading); }
+    .detail-box p { margin: 7px 0 0; font-size: 14px; }
+    .data-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; }
+    .data-table { display: grid; gap: 9px; margin-top: 14px; }
+    .data-line { display: flex; justify-content: space-between; gap: 18px; padding-bottom: 9px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .data-line strong { color: var(--heading); text-align: right; }
+    .data-line:last-child { border-bottom: 0; }
+    .field-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .field-tags span { border-radius: 6px; background: var(--soft); color: var(--heading); padding: 6px 9px; font-size: 12px; font-weight: 700; }
+    .note { font-size: 13px; color: var(--muted); }
+    .algo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .algo-card { background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .algo-num { color: var(--teal); font-size: 12px; font-weight: 800; letter-spacing: .12em; margin-bottom: 8px; }
+    .algo-card h3 { font-size: 20px; color: var(--heading); margin: 0 0 7px; }
+    .algo-card p { margin: 0 0 15px; font-size: 14px; }
+    .algo-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { background: var(--surface); color: var(--heading); border: 1px solid var(--border); border-radius: 30px; padding: 5px 10px; font-size: 12px; font-weight: 750; }
+    details { border: 1px solid var(--border); border-radius: 10px; margin-top: 14px; background: var(--surface); }
+    details summary { cursor: pointer; padding: 11px 14px; color: var(--link); font-size: 13px; font-weight: 750; }
+    details[open] summary { border-bottom: 1px solid var(--border); }
+    pre { margin: 0; white-space: pre; background: var(--surface); color: var(--text); overflow-x: auto; padding: 18px; border-radius: 0 0 10px 10px; font: 12px/1.75 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .pending { background: var(--soft); border: 1px dashed var(--border); border-radius: 10px; padding: 13px 15px; font-size: 13px; color: var(--muted); margin-top: 17px; }
+    .table-scroll { overflow-x: auto; width: 100%; }
+    table { border-collapse: collapse; width: 100%; text-align: left; font-size: 14px; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid var(--border); }
+    th { font-size: 12px; color: var(--muted); background: var(--soft); white-space: nowrap; }
+    td { color: var(--text); }
+    td:first-child { color: var(--heading); font-weight: 720; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .results-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+    .results-grid > *, .data-grid > *, .demo-grid > *, .algo-grid > * { min-width: 0; }
+    .mini-heading { color: var(--heading); font-size: 17px; letter-spacing: -.3px; margin: 0 0 10px; }
+    .measure-list { list-style: none; padding: 0; margin: 0; }
+    .measure-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); padding: 10px 0; font-size: 14px; }
+    .measure-list li strong { color: var(--heading); }
+    .measure-list li:last-child { border-bottom: 0; }
+    .runtime-chart { display: grid; gap: 22px; padding: 16px; background: var(--soft); border: 1px solid var(--border); border-radius: 10px; }
+    .runtime-row { display: grid; grid-template-columns: 43px 1fr 67px; align-items: center; gap: 9px; font-size: 12px; color: var(--heading); }
+    .runtime-row strong { font-size: 11px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .runtime-track { height: 11px; background: var(--border); border-radius: 20px; overflow: hidden; }
+    .runtime-track div { height: 100%; background: linear-gradient(90deg,#12827d,#e9b451); border-radius: 20px; min-width: 3px; }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 76px;
+    /* Clear benchmark figures: measured values, axes, and a legend. */
+    .graph-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .graph-card { min-width: 0; background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 19px 19px 14px; }
+    .graph-card .mini-heading { margin-bottom: 4px; }
+    .graph-subtitle { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .metric-figure { margin: 0; }
+    .metric-figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .metric-figure figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .metric-figure svg .grid-line { stroke: var(--border); stroke-width: 1; }
+    .metric-figure svg .axis { stroke: var(--muted); stroke-width: 1.1; opacity: .65; }
+    .metric-figure svg .plot-text { fill: var(--muted); font-family: inherit; font-size: 14px; }
+    .metric-figure svg .point-label { fill: var(--heading); font-family: inherit; font-size: 13px; font-weight: 650; }
+    .metric-figure svg .line-runtime { fill: none; stroke: var(--teal); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+    .metric-figure svg .line-compare { fill: none; stroke: var(--teal); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+    .metric-figure svg .line-swaps { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+    .graph-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 12px; color: var(--muted); }
+    .graph-legend i { display: inline-block; height: 3px; width: 21px; border-radius: 5px; margin-right: 5px; vertical-align: middle; }
+    .graph-legend .compare { background: var(--teal); }
+    .graph-legend .swaps { background: var(--gold); }
+    .benchmark-summary { background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 19px; margin-top: 15px; }
+    .benchmark-summary p { font-size: 13px; color: var(--muted); margin-bottom: 0; }
+    .tree-panel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(190px, .75fr); gap: 24px; align-items: center; border: 1px solid var(--border); background: var(--soft); border-radius: 12px; padding: 22px; margin-top: 18px; }
+    .tree-panel h3 { color: var(--heading); font-size: 17px; margin: 0 0 4px; }
+    .tree-panel p { font-size: 13px; margin: 0; color: var(--muted); }
+    .tree-panel svg { width: 100%; height: auto; display: block; }
+    .tree-panel svg .heap-link { stroke: var(--muted); stroke-width: 2.6; opacity: .58; }
+    .tree-panel svg .heap-node { fill: var(--surface); stroke: var(--teal); stroke-width: 3; }
+    .tree-panel svg .heap-root { fill: var(--navy); stroke: var(--gold); stroke-width: 3; }
+    .tree-panel svg .heap-value { fill: var(--heading); text-anchor: middle; dominant-baseline: middle; font: 700 17px system-ui, sans-serif; }
+    .tree-panel svg .heap-root-text { fill: white; }
+    .tree-panel svg .heap-desc { fill: var(--muted); text-anchor: middle; font: 13px system-ui, sans-serif; }
+    .io-strip { display: flex; flex-wrap: wrap; gap: 8px 19px; margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+    .io-strip strong { color: var(--heading); }
+    @media (max-width: 790px) {
+      .graph-pair, .tree-panel { grid-template-columns: 1fr; }
+      .graph-card { padding: 16px 12px 12px; }
     }
-
-    body {
-      font-family: "Times New Roman", serif;
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 18px;
-      line-height: 1.7;
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 8px; }
+    .demo-button { border-radius: 8px; border: 1px solid var(--navy); background: var(--navy); color: white; padding: 10px 15px; font-weight: 750; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .demo-button:hover { background: #245174; }
+    .demo-button.ghost { background: var(--surface); color: var(--heading); border-color: var(--border); }
+    .demo-button.ghost:hover { background: var(--soft); }
+    .demo-status { margin: 12px 0 6px; font-size: 13px; color: var(--muted); min-height: 21px; }
+    .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .demo-panel { border: 1px solid var(--border); border-radius: 12px; padding: 19px; background: var(--soft); }
+    .demo-list { display: grid; gap: 14px; margin-top: 16px; }
+    .demo-item-header { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; font-size: 12px; }
+    .demo-item-header span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--heading); font-weight: 650; }
+    .demo-item-header strong { color: var(--heading); font-variant-numeric: tabular-nums; flex: none; }
+    .demo-track { height: 10px; background: var(--border); border-radius: 20px; overflow: hidden; margin-top: 5px; }
+    .demo-fill { height: 100%; background: linear-gradient(90deg,#13918a,#52b6a6); border-radius: inherit; transition: width .3s; }
+    .demo-steps { border-left: 3px solid var(--gold); padding-left: 14px; color: var(--muted); font-size: 14px; align-self: center; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 12px; }
+    .tech { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); background: var(--soft); padding: 11px 14px; border-radius: 9px; font-size: 14px; font-weight: 680; color: var(--heading); }
+    .tech span { display: grid; place-items: center; height: 29px; width: 29px; border-radius: 6px; background: var(--navy); color: white; font-size: 10px; }
+    .team { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+    .member { border: 1px solid var(--border); border-radius: 12px; background: var(--soft); text-align: center; padding: 20px 10px; }
+    .avatar { height: 50px; width: 50px; display: grid; place-items: center; border-radius: 50%; margin: 0 auto 9px; color: white; font-weight: 750; background: linear-gradient(135deg,#16324f,#17847d); font-size: 13px; }
+    .member h3 { font-size: 15px; margin: 0; color: var(--heading); }
+    .resource-item { padding: 11px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 14px; font-size: 14px; }
+    .resource-item:last-child { border-bottom: 0; }
+    .resource-item strong { color: var(--heading); }
+    .resource-item span { color: var(--muted); }
+    footer { text-align: center; padding: 17px 0 42px; font-size: 13px; color: var(--muted); }
+    footer a { display: inline-block; margin-bottom: 14px; color: var(--link); font-weight: 700; }
+    @media (max-width: 1060px) { .brand-label { display: none; } .hero-inner { padding: 40px 32px; } }
+    @media (max-width: 790px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { gap: 8px; min-height: 62px; }
+      nav a { padding: 9px 8px; }
+      .hero-inner, .data-grid, .results-grid, .demo-grid { grid-template-columns: 1fr; }
+      .hero-inner { padding: 39px 27px; gap: 22px; }
+      .hero-chart { max-width: 560px; }
+      .section { padding: 26px 23px; }
+      .algo-grid { grid-template-columns: 1fr; }
+      .team { grid-template-columns: repeat(2, minmax(0,1fr)); }
     }
-
-    .page {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 24px 20px 40px;
+    @media (max-width: 450px) {
+      .container { padding: 0 12px; }
+      .brand { display: none; }
+      nav { min-width: 0; }
+      .hero { margin-top: 14px; }
+      h1 { font-size: 36px; letter-spacing: -1.5px; }
+      .hero-inner { padding: 30px 20px; }
+      .hero-chart { padding: 16px; }
+      .rank-row { grid-template-columns: minmax(0,1fr) 65px 48px; gap: 7px; }
+      .stats { gap: 7px; }
+      .stat { padding: 13px 11px; }
+      .stat strong { font-size: 20px; }
+      .stat span { font-size: 10px; }
+      .section { padding: 23px 17px; }
+      .section h2 { font-size: 21px; }
+      .two-columns { grid-template-columns: 1fr; }
     }
-
-    /* =====navigation bar for the website ===== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 8px 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    nav {
-      position: relative;
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      flex: 1;
-    }
-
-    nav a {
-      color: var(--heading);
-      padding: 7px 12px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: bold;
-      white-space: nowrap;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    nav a:hover {
-      background: var(--border);
-    }
-
-    nav a.active {
-      background: #16324F;
-      color: #FFFFFF;
-    }
-
-    :root[data-theme="dark"] nav a.active {
-      background: #075985;
-    }
-
-    #theme {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    #progress {
-      height: 3px;
-      width: 0;
-      background: var(--accent);
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    /* ===== Header ===== */
-    header {
-      background: linear-gradient(135deg, #16324F, #0B1F36);
-      color: #FFFFFF;
-      padding: 56px 36px;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
-    }
-
-    .tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      padding: 3px 14px;
-      font-size: 15px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(32px, 6vw, 46px);
-      line-height: 1.2;
-    }
-
-    header p {
-      margin: 0;
-      color: #E2E8F0;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: #FFFFFF;
-      color: #16324F;
-      padding: 10px 20px;
-      border-radius: 6px;
-      border: 2px solid #FFFFFF;
-      font-size: 16px;
-      font-weight: bold;
-      text-decoration: none;
-      transition: transform 0.15s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn.ghost {
-      background: transparent;
-      color: #FFFFFF;
-    }
-
-    /* ===== Sections ===== */
-    section {
-      background: var(--surface);
-      margin-top: 24px;
-      padding: 32px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    h2 {
-      color: var(--heading);
-      font-size: 28px;
-      margin: 0 0 16px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--border);
-    }
-
-    h3 {
-      color: var(--heading);
-      margin: 0 0 6px;
-    }
-
-    p {
-      margin: 0 0 16px;
-    }
-
-    section p:last-child {
-      margin-bottom: 0;
-    }
-
-    a {
-      color: var(--link);
-      text-underline-offset: 4px;
-    }
-
-    img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 8px;
-    }
-
-   
-    .todo {
-      border: 2px dashed var(--border);
-      border-radius: 10px;
-      padding: 14px 18px;
-      color: var(--muted);
-      background: var(--bg);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.6s, transform 0.6s;
-    }
-
-    .reveal.in {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* ===== Technologies ===== */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--link);
-    }
-
-    .badge {
-      flex: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      font-weight: bold;
-      color: #FFFFFF;
-    }
-
-    /* ===== Team ===== */
-    .team {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .member {
-      text-align: center;
-      padding: 24px 18px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
-      transition: transform 0.2s;
-    }
-
-    .member:hover {
-      transform: translateY(-4px);
-    }
-
-    .avatar {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      font-weight: bold;
-      color: #FFFFFF;
-      background: linear-gradient(135deg, #16324F, #0F766E);
-    }
-
-    .member p {
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    /* ===== Footer ===== */
-    footer {
-      margin-top: 32px;
-      text-align: center;
-    }
-
-    .back-to-top {
-      display: inline-block;
-      background: #16324F;
-      color: #FFFFFF;
-      padding: 10px 20px;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-
-    .back-to-top:hover {
-      background: #075985;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition: none !important;
-        scroll-behavior: auto !important;
-      }
-    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto!important; transition: none!important; } }
   </style>
 </head>
-
 <body>
-  <!-- Sticky bar: navigation, theme toggle, scroll progress -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
   <div class="topbar">
-    <div class="topbar-inner">
+    <div class="container topbar-inner">
+      <a class="brand" href="#home" aria-label="Go to the top of the page">
+        <span class="brand-mark">VG</span>
+        <span class="brand-label">Video Game Sales <small>CPS 3440 PROJECT</small></span>
+      </a>
       <nav aria-label="Project sections">
-        <a href="#home">Home</a>
-        <a href="#problem">The Problem</a>
+        <a href="#problem">Problem</a>
         <a href="#dataset">Dataset</a>
-        <a href="#solution">Our Solution</a>
+        <a href="#solution">Solution</a>
         <a href="#algorithms">Algorithms</a>
         <a href="#complexity">Complexity</a>
         <a href="#results">Results</a>
         <a href="#demo">Demo</a>
-        <a href="#technologies">Technologies</a>
+        <a href="#technologies">Tools</a>
         <a href="#team">Team</a>
         <a href="#resources">Resources</a>
       </nav>
-      <button id="theme" aria-label="Toggle dark mode">Dark Mode: on</button>
+      <button type="button" id="theme" class="theme-button" aria-label="Change color theme" aria-pressed="false">Dark mode</button>
     </div>
-    <div id="progress"></div>
+    <div id="progress" aria-hidden="true"></div>
   </div>
 
-  <div class="page">
-    <header id="home">
-      <span class="tag">CPS 3440</span>
-      <h1>Algorithm Project</h1>
-      <p>CPS 3440 Algorithm Engineering Portfolio</p>
-
-      <div class="hero-buttons">
-        <a class="btn" href="#problem">Explore the project</a>
-        <a class="btn ghost" href="#resources">Resources</a>
+  <div class="container">
+    <header id="home" class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow light">CPS 3440 · Algorithm Engineering Portfolio</div>
+          <h1>Sorting video games by global sales.</h1>
+          <p class="hero-lead">We use real video game sales data to compare sorting algorithms written in Java.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#algorithms">View algorithms</a>
+            <a class="btn secondary" href="#demo">Try sorting demo</a>
+          </div>
+        </div>
+        <div class="hero-chart" role="img" aria-label="Top five games in our supplied CSV by global sales, shown in millions">
+          <div class="chart-heading"><strong>Highest global sales</strong><span>FROM OUR CSV</span></div>
+            <div class="rank-row">
+              <span class="rank-name"><b>01</b> Wii Sports</span>
+              <span class="rank-graph"><span style="width:100.00%"></span></span>
+              <strong>82.74M</strong>
+            </div>
+            <div class="rank-row">
+              <span class="rank-name"><b>02</b> Animal Crossing: New Horizons</span>
+              <span class="rank-graph"><span style="width:60.78%"></span></span>
+              <strong>50.29M</strong>
+            </div>
+            <div class="rank-row">
+              <span class="rank-name"><b>03</b> Super Mario Bros.</span>
+              <span class="rank-graph"><span style="width:48.63%"></span></span>
+              <strong>40.24M</strong>
+            </div>
+            <div class="rank-row">
+              <span class="rank-name"><b>04</b> Cyberpunk 2077</span>
+              <span class="rank-graph"><span style="width:48.34%"></span></span>
+              <strong>40.00M</strong>
+            </div>
+            <div class="rank-row">
+              <span class="rank-name"><b>05</b> Hogwarts Legacy</span>
+              <span class="rank-graph"><span style="width:48.34%"></span></span>
+              <strong>40.00M</strong>
+            </div>
+          <div class="chart-foot">Global_Sales values · Millions of copies</div>
+        </div>
       </div>
     </header>
 
-    <main>
-      <section id="problem" class="reveal">
-        <h2>The Problem</h2>
-        <p class="todo">Still in process!</p>
+    <main id="main-content">
+      <div class="stats" aria-label="Project summary">
+        <div class="stat"><strong>16,640</strong><span>Game records</span></div>
+        <div class="stat"><strong>11</strong><span>Data columns</span></div>
+        <div class="stat"><strong>2</strong><span>Algorithms shared</span></div>
+      </div>
+
+      <section id="problem" class="section">
+        <div class="section-head"><h2>The Problem</h2><span class="section-kicker">Why we chose this</span></div>
+        <p>Our file has 16,640 video games. We want to put them in order from highest to lowest global sales. We also want to see which sorting algorithm works better when we add more games.</p>
       </section>
 
-      <section id="dataset" class="reveal">
-        <h2>Dataset</h2>
-        <p class="todo">Still in process!</p>
-      </section>
-
-      <section id="solution" class="reveal">
-        <h2>Our Solution</h2>
-        <p class="todo">Still in process!</p>
-      </section>
-
-      <section id="algorithms" class="reveal">
-        <h2>Algorithms</h2>
-        <p class="todo">Still in process!</p>
-      </section>
-
-      <section id="complexity" class="reveal">
-        <h2>Complexity</h2>
-        <p class="todo">Still in process!</p>
-      </section>
-
-      <section id="results" class="reveal">
-        <h2>Results</h2>
-        <p class="todo">Still in process!</p>
-      </section>
-
-      <section id="demo" class="reveal">
-        <h2>Demo / Visualizations</h2>
-        <p class="todo">Still in process!</p>
-      </section>
-
-      <section id="technologies" class="reveal">
-        <h2>Technologies</h2>
-        <ul class="cards">
-          <li class="card"><span class="badge" style="background:#B45309">JV</span>Java</li>
-          <li class="card"><span class="badge" style="background:#4C3A8C">EC</span>Eclipse</li>
-          <li class="card"><span class="badge" style="background:#C2410C">H5</span>HTML and CSS</li>
-          <li class="card"><span class="badge" style="background:#0F766E">GP</span>GitHub Pages</li>
-          <li class="card"><span class="badge" style="background:#24292F">GH</span>GitHub repository</li>
-        </ul>
-      </section>
-
-      <section id="team" class="reveal">
-        <h2>Team</h2>
-        <div class="team">
-          <div class="member">
-            <div class="avatar">AL</div>
-            <h3>Alessandro</h3>
-            <p>Still in process!</p>
+      <section id="dataset" class="section">
+        <div class="section-head"><h2>Dataset</h2><span class="section-kicker">vgsalesUpdated.csv</span></div>
+        <div class="data-grid">
+          <div>
+            <p>We use a CSV file with game names, platforms, years, genres, publishers, and sales from different regions. Our sorting uses the <strong>Global_Sales</strong> column.</p>
+            <div class="field-tags" aria-label="CSV fields"><span>Rank</span><span>Name</span><span>Platform</span><span>Year</span><span>Genre</span><span>Publisher</span><span>NA_Sales</span><span>EU_Sales</span><span>JP_Sales</span><span>Other_Sales</span><span>Global_Sales</span></div>
+            <p class="note" style="margin-top:17px">Some records need data cleaning. Our Heap Sort code handles a sales value written with a comma, like 50,29.</p>
           </div>
-          <div class="member">
-            <div class="avatar">AN</div>
-            <h3>Andy</h3>
-            <p>Still in process!</p>
-          </div>
-          <div class="member">
-            <div class="avatar">GI</div>
-            <h3>Gianni</h3>
-            <p>Still in process!</p>
+          <div class="detail-box">
+            <div class="data-line"><span>Records</span><strong>16,640</strong></div>
+            <div class="data-line"><span>Columns</span><strong>11</strong></div>
+            <div class="data-line"><span>Platforms</span><strong>34</strong></div>
+            <div class="data-line"><span>Genres</span><strong>15</strong></div>
+            <div class="data-line"><span>Sorting field</span><strong>Global_Sales</strong></div>
+            <div class="data-line"><span>Original source URL</span><strong>To be added</strong></div>
           </div>
         </div>
       </section>
 
-      <section id="resources" class="reveal">
-        <h2>Resources</h2>
-        <p class="todo">Still in process!</p>
+      <section id="solution" class="section">
+        <div class="section-head"><h2>Our Solution</h2><span class="section-kicker">What our programs do</span></div>
+        <div class="two-columns">
+          <div class="detail-box"><strong>01 · Read the file</strong><p>Load video game records from the CSV.</p></div>
+          <div class="detail-box"><strong>02 · Sort the games</strong><p>Use Java algorithms to sort by global sales.</p></div>
+          <div class="detail-box"><strong>03 · Test performance</strong><p>Measure time, comparisons, and swaps or shifts.</p></div>
+          <div class="detail-box"><strong>04 · Compare the results</strong><p>Check how performance changes with more games.</p></div>
+        </div>
+      </section>
+
+      <section id="algorithms" class="section">
+        <div class="section-head"><h2>Algorithms</h2><span class="section-kicker">Two shared implementations</span></div>
+        <div class="io-strip"><span><strong>Input:</strong> video game records</span><span><strong>Sort field:</strong> Global_Sales</span><span><strong>Output:</strong> highest to lowest</span></div>
+        <div class="algo-grid">
+          <article class="algo-card">
+            <div class="algo-num">01 / BASELINE</div>
+            <h3>Insertion Sort</h3>
+            <p>It moves each game into the correct position, one at a time.</p>
+            <div class="algo-meta"><span class="pill">Average: O(n²)</span><span class="pill">Extra space: O(1)</span></div>
+            <details>
+              <summary>Pseudocode · Open / close</summary>
+              <pre><code>INSERTION_SORT(games)
+  FOR i = 1 TO length(games) - 1
+    key = games[i]
+    j = i - 1
+    WHILE j &gt;= 0 AND games[j].sales &lt; key.sales
+      games[j + 1] = games[j]
+      j = j - 1
+    END WHILE
+    games[j + 1] = key
+  END FOR</code></pre>
+            </details>
+          </article>
+          <article class="algo-card">
+            <div class="algo-num">02 / HEAP-BASED</div>
+            <h3>Heap Sort</h3>
+            <p>It builds a Min Heap and sorts the games from highest to lowest sales.</p>
+            <div class="algo-meta"><span class="pill">Time: O(n log n)</span><span class="pill">Extra space: O(1)</span></div>
+            <details>
+              <summary>Pseudocode · Open / close</summary>
+              <pre><code>HEAP_SORT(games)
+  comparisons = 0
+  swaps = 0
+  n = length(games)
+  FOR i = floor(n / 2) - 1 DOWN TO 0
+    HEAPIFY(games, n, i)
+  END FOR
+  FOR end = n - 1 DOWN TO 1
+    SWAP(games, 0, end)
+    HEAPIFY(games, end, 0)
+  END FOR
+
+HEAPIFY(games, size, root)
+  WHILE TRUE
+    smallest = root
+    left = 2 * root + 1
+    right = 2 * root + 2
+    IF left &lt; size
+      comparisons = comparisons + 1
+      IF games[left].sales &lt; games[smallest].sales
+        smallest = left
+      END IF
+    END IF
+    IF right &lt; size
+      comparisons = comparisons + 1
+      IF games[right].sales &lt; games[smallest].sales
+        smallest = right
+      END IF
+    END IF
+    IF smallest == root
+      RETURN
+    END IF
+    SWAP(games, root, smallest)
+    root = smallest
+  END WHILE
+
+SWAP(games, a, b)
+  temp = games[a]
+  games[a] = games[b]
+  games[b] = temp
+  swaps = swaps + 1</code></pre>
+            </details>
+          </article>
+        </div>
+
+        <div class="tree-panel">
+          <div>
+            <h3>How the Min Heap looks</h3>
+            <p>Example using seven Global_Sales values from our CSV.</p>
+          </div>
+          <figure class="metric-figure" style="margin:0">
+<svg viewBox="0 0 700 320" role="img" aria-labelledby="heap-fig-title heap-fig-desc">
+<title id="heap-fig-title">Example min-heap using global sales values</title>
+<desc id="heap-fig-desc">The smallest value 30.01 million is at the root, followed by 31.37 and 30.26 million in the second level.</desc>
+<line class="heap-link" x1="350" y1="56" x2="180" y2="148"/>
+<line class="heap-link" x1="350" y1="56" x2="520" y2="148"/>
+<line class="heap-link" x1="180" y1="148" x2="94" y2="255"/>
+<line class="heap-link" x1="180" y1="148" x2="265" y2="255"/>
+<line class="heap-link" x1="520" y1="148" x2="435" y2="255"/>
+<line class="heap-link" x1="520" y1="148" x2="606" y2="255"/>
+<circle class="heap-root" cx="350" cy="56" r="37"/>
+<text class="heap-value heap-root-text" x="350" y="57">30.01</text>
+<circle class="heap-node" cx="180" cy="148" r="37"/>
+<text class="heap-value " x="180" y="149">31.37</text>
+<circle class="heap-node" cx="520" cy="148" r="37"/>
+<text class="heap-value " x="520" y="149">30.26</text>
+<circle class="heap-node" cx="94" cy="255" r="37"/>
+<text class="heap-value " x="94" y="256">35.82</text>
+<circle class="heap-node" cx="265" cy="255" r="37"/>
+<text class="heap-value " x="265" y="256">50.29</text>
+<circle class="heap-node" cx="435" cy="255" r="37"/>
+<text class="heap-value " x="435" y="256">82.74</text>
+<circle class="heap-node" cx="606" cy="255" r="37"/>
+<text class="heap-value " x="606" y="256">40.24</text>
+<text x="350" y="310" class="heap-desc">Global sales in millions</text>
+</svg>
+          </figure>
+        </div>
+        <div class="pending"><strong>Third algorithm:</strong> Not shared yet. We will add it when the Java code is ready.</div>
+      </section>
+
+      <section id="complexity" class="section">
+        <div class="section-head"><h2>Complexity</h2><span class="section-kicker">Time and memory</span></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Algorithm</th><th>Best time</th><th>Average time</th><th>Worst time</th><th>Extra space</th></tr></thead>
+            <tbody>
+              <tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+              <tr><td>Heap Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:13px">Heap Sort uses iterative heapify in our Java code. These space values are for the sorting step only.</p>
+      </section>
+
+      <section id="results" class="section">
+        <div class="section-head"><h2>Results</h2><span class="section-kicker">Heap Sort · Preliminary Java run</span></div>
+        <p>We tested Heap Sort with 100, 1,000, and 10,000 games. The program uses 3 warm-up runs and 5 timed trials for each size.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Games</th><th>Average time (ms)</th><th>Avg. comparisons</th><th>Avg. swaps</th></tr></thead>
+            <tbody>
+              <tr><td>100</td><td>0.009951</td><td>1,030.0</td><td>581.2</td></tr>
+              <tr><td>1,000</td><td>0.103794</td><td>16,822.2</td><td>9,045.8</td></tr>
+              <tr><td>10,000</td><td>1.331744</td><td>235,264.8</td><td>124,073.2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="graph-pair">
+          <article class="graph-card">
+            <h3 class="mini-heading">Average runtime</h3>
+            <p class="graph-subtitle">Heap Sort · Java · milliseconds</p>
+            <figure class="metric-figure">
+<svg viewBox="0 0 740 345" role="img" aria-labelledby="runtime-title runtime-desc">
+<title id="runtime-title">Heap Sort average runtime</title>
+<desc id="runtime-desc">Input sizes 100, 1000, and 10000 games. Average time in milliseconds.</desc>
+<text x="90" y="25" class="plot-text">Time (ms)</text>
+<line x1="90" y1="272.0" x2="680" y2="272.0" class="grid-line"/>
+<text x="76" y="277.0" class="plot-text" text-anchor="end">0.0</text>
+<line x1="90" y1="198.7" x2="680" y2="198.7" class="grid-line"/>
+<text x="76" y="203.7" class="plot-text" text-anchor="end">0.5</text>
+<line x1="90" y1="125.3" x2="680" y2="125.3" class="grid-line"/>
+<text x="76" y="130.3" class="plot-text" text-anchor="end">1.0</text>
+<line x1="90" y1="52.0" x2="680" y2="52.0" class="grid-line"/>
+<text x="76" y="57.0" class="plot-text" text-anchor="end">1.5</text>
+<line x1="90" y1="52" x2="90" y2="272" class="axis"/>
+<line x1="90" y1="272" x2="680" y2="272" class="axis"/>
+<line x1="118.0" y1="272" x2="118.0" y2="277" class="axis"/>
+<text x="118.0" y="300" class="plot-text" text-anchor="middle">100</text>
+<line x1="385.0" y1="272" x2="385.0" y2="277" class="axis"/>
+<text x="385.0" y="300" class="plot-text" text-anchor="middle">1,000</text>
+<line x1="656.0" y1="272" x2="656.0" y2="277" class="axis"/>
+<text x="656.0" y="300" class="plot-text" text-anchor="middle">10,000</text>
+<text x="386" y="339" class="plot-text" text-anchor="middle">Input size (log scale)</text>
+<polyline points="118.0,270.5 385.0,256.8 656.0,76.7" class="line-runtime"/>
+<circle cx="118.0" cy="270.5" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>0.009951 ms</title></circle>
+<circle cx="385.0" cy="256.8" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>0.103794 ms</title></circle>
+<circle cx="656.0" cy="76.7" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>1.331744 ms</title></circle>
+<text x="118.0" y="255.5" class="point-label" text-anchor="middle">0.010 ms</text>
+<text x="385.0" y="241.8" class="point-label" text-anchor="middle">0.104 ms</text>
+<text x="656.0" y="99.7" class="point-label" text-anchor="middle">1.332 ms</text>
+</svg>
+              <figcaption>Average of five timed trials at each size.</figcaption>
+            </figure>
+          </article>
+          <article class="graph-card">
+            <h3 class="mini-heading">Comparisons and swaps</h3>
+            <p class="graph-subtitle">Heap Sort · Average operations</p>
+            <figure class="metric-figure">
+<svg viewBox="0 0 740 345" role="img" aria-labelledby="operations-title operations-desc">
+<title id="operations-title">Heap Sort comparisons and swaps</title>
+<desc id="operations-desc">Input sizes 100, 1000, and 10000 games. Average number of operations.</desc>
+<text x="90" y="25" class="plot-text">Operations</text>
+<line x1="90" y1="272.0" x2="680" y2="272.0" class="grid-line"/>
+<text x="76" y="277.0" class="plot-text" text-anchor="end">0</text>
+<line x1="90" y1="228.0" x2="680" y2="228.0" class="grid-line"/>
+<text x="76" y="233.0" class="plot-text" text-anchor="end">50k</text>
+<line x1="90" y1="184.0" x2="680" y2="184.0" class="grid-line"/>
+<text x="76" y="189.0" class="plot-text" text-anchor="end">100k</text>
+<line x1="90" y1="140.0" x2="680" y2="140.0" class="grid-line"/>
+<text x="76" y="145.0" class="plot-text" text-anchor="end">150k</text>
+<line x1="90" y1="96.0" x2="680" y2="96.0" class="grid-line"/>
+<text x="76" y="101.0" class="plot-text" text-anchor="end">200k</text>
+<line x1="90" y1="52.0" x2="680" y2="52.0" class="grid-line"/>
+<text x="76" y="57.0" class="plot-text" text-anchor="end">250k</text>
+<line x1="90" y1="52" x2="90" y2="272" class="axis"/>
+<line x1="90" y1="272" x2="680" y2="272" class="axis"/>
+<line x1="118.0" y1="272" x2="118.0" y2="277" class="axis"/>
+<text x="118.0" y="300" class="plot-text" text-anchor="middle">100</text>
+<line x1="385.0" y1="272" x2="385.0" y2="277" class="axis"/>
+<text x="385.0" y="300" class="plot-text" text-anchor="middle">1,000</text>
+<line x1="656.0" y1="272" x2="656.0" y2="277" class="axis"/>
+<text x="656.0" y="300" class="plot-text" text-anchor="middle">10,000</text>
+<text x="386" y="339" class="plot-text" text-anchor="middle">Input size (log scale)</text>
+<polyline points="118.0,271.1 385.0,257.2 656.0,65.0" class="line-compare"/>
+<circle cx="118.0" cy="271.1" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>1030.000000 operations</title></circle>
+<circle cx="385.0" cy="257.2" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>16822.200000 operations</title></circle>
+<circle cx="656.0" cy="65.0" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>235264.800000 operations</title></circle>
+<polyline points="118.0,271.5 385.0,264.0 656.0,162.8" class="line-swaps"/>
+<circle cx="118.0" cy="271.5" r="6" fill="var(--gold)" stroke="var(--surface)" stroke-width="3"><title>581.200000 operations</title></circle>
+<circle cx="385.0" cy="264.0" r="6" fill="var(--gold)" stroke="var(--surface)" stroke-width="3"><title>9045.800000 operations</title></circle>
+<circle cx="656.0" cy="162.8" r="6" fill="var(--gold)" stroke="var(--surface)" stroke-width="3"><title>124073.200000 operations</title></circle>
+</svg>
+              <figcaption class="graph-legend"><span><i class="compare"></i>Comparisons</span><span><i class="swaps"></i>Swaps</span></figcaption>
+            </figure>
+          </article>
+        </div>
+        <div class="benchmark-summary">
+          <p><strong>Note:</strong> These are preliminary results from one local run of the Java program. The full dataset passed the sorting check. Final comparison with Insertion Sort and the third algorithm is still pending.</p>
+        </div>
+      </section>
+
+      <section id="demo" class="section">
+        <div class="section-head"><h2>Sorting Demo</h2><span class="section-kicker">Sample records from our CSV</span></div>
+        <p>Click a sorting method to see the games in order.</p>
+        <div class="demo-controls">
+          <button type="button" id="shuffle-demo" class="demo-button ghost">Shuffle games</button>
+          <button type="button" id="insertion-demo" class="demo-button">Insertion Sort</button>
+          <button type="button" id="heap-demo" class="demo-button">Heap Sort</button>
+        </div>
+        <p id="demo-status" class="demo-status" aria-live="polite">Ready to sort.</p>
+        <div class="demo-grid">
+          <div class="demo-panel">
+            <h3 class="mini-heading">Global sales</h3>
+            <div id="demo-bars" class="demo-list" aria-label="Game sales chart"></div>
+          </div>
+          <div class="demo-steps">
+            <h3 class="mini-heading">How to use</h3>
+            <p>1. Shuffle the games.</p>
+            <p>2. Choose Insertion Sort or Heap Sort.</p>
+            <p>3. See the games from highest to lowest sales.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="technologies" class="section">
+        <div class="section-head"><h2>Technologies</h2><span class="section-kicker">Tools used</span></div>
+        <div class="tech-list">
+          <div class="tech"><span>JV</span>Java</div>
+          <div class="tech"><span>H5</span>HTML &amp; CSS</div>
+          <div class="tech"><span>JS</span>JavaScript</div>
+          <div class="tech"><span>GH</span>GitHub</div>
+          <div class="tech"><span>GP</span>GitHub Pages</div>
+        </div>
+      </section>
+
+      <section id="team" class="section">
+        <div class="section-head"><h2>Team</h2><span class="section-kicker">CPS 3440</span></div>
+        <div class="team">
+          <article class="member"><span class="avatar">AL</span><h3>Alessandro</h3></article>
+          <article class="member"><span class="avatar">AN</span><h3>Andy</h3></article>
+          <article class="member"><span class="avatar">GI</span><h3>Gianni</h3></article>
+          <article class="member"><span class="avatar">MA</span><h3>Makayla</h3></article>
+        </div>
+        <p class="note" style="margin-top:17px">Individual contributions will be added before the final submission.</p>
+      </section>
+
+      <section id="resources" class="section">
+        <div class="section-head"><h2>Resources</h2><span class="section-kicker">Project files and links</span></div>
+        <div class="resource-item"><strong>GitHub repository</strong><span>Link to be added</span></div>
+        <div class="resource-item"><strong>Technical paper</strong><span>Link to be added</span></div>
+        <div class="resource-item"><strong>Presentation</strong><span>Link to be added</span></div>
       </section>
     </main>
-
     <footer>
-      <a class="back-to-top" href="#home">Back to top ↑</a>
-      <p>CPS 3440 — Algorithm Engineering Portfolio group project</p>
+      <a href="#home">Back to top ↑</a>
+      <div>CPS 3440 · Algorithm Engineering Portfolio · Fall 2026</div>
     </footer>
   </div>
 
   <script>
     (() => {
-      const $ = (s, r = document) => r.querySelector(s);
-      const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-      const OFFSET = 76;                       // height of the sticky bar
-      const navBar = $('nav');
-      const links = $$('nav a');
-      const targets = links.map(a => $(a.getAttribute('href')));
-
-      /* ---------- Jump to a section when any #link is clicked by an user ---------- */
-      function goTo(id) {
-        const el = $(id);
-        if (!el) return;
-        const top = id === '#home' ? 0 : el.getBoundingClientRect().top + scrollY - OFFSET;
-        scrollTo({ top, behavior: 'smooth' });
-        try { history.replaceState(null, '', id); } catch (e) {}
-      }
-      $$('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-          e.preventDefault();
-          goTo(a.getAttribute('href'));
-        });
-      });
-
-      /* ---------- Highlight the current section + progress bar ---------- */
-      let lastActive = -1;
-      function onScroll() {
-        const y = scrollY + OFFSET + 40;
-        let current = 0;
-        targets.forEach((t, i) => { if (t.offsetTop <= y) current = i; });
-        if (innerHeight + scrollY >= document.body.scrollHeight - 4) current = targets.length - 1;
-
-        if (current !== lastActive) {
-          lastActive = current;
-          links.forEach((a, i) => a.classList.toggle('active', i === current));
-          const a = links[current];
-          navBar.scrollLeft = a.offsetLeft - navBar.clientWidth / 2 + a.offsetWidth / 2;
-        }
-
-        const max = document.documentElement.scrollHeight - innerHeight;
-        $('#progress').style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
-      }
-      addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      /* ---------- Dark mode ---------- */
+      const $ = (selector) => document.querySelector(selector);
+      const links = [...document.querySelectorAll('nav a')];
+      const sections = links.map(link => $(link.getAttribute('href')));
       const root = document.documentElement;
-      let saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) {}
-      root.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
-      const syncTheme = () => {
-        $('#theme').textContent = root.dataset.theme === 'dark' ? 'Darke Mode: on' : 'Darke Mode: off';
-      };
-      $('#theme').onclick = () => {
+      // Dark mode, like in our first website version.
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('theme'); } catch (error) {}
+      root.dataset.theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      function updateThemeLabel() {
+        const dark = root.dataset.theme === 'dark';
+        $('#theme').textContent = dark ? 'Light mode' : 'Dark mode';
+        $('#theme').setAttribute('aria-pressed', String(dark));
+      }
+      $('#theme').addEventListener('click', () => {
         root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-        syncTheme();
-      };
-      syncTheme();
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (error) {}
+        updateThemeLabel();
+      });
+      updateThemeLabel();
 
-      /* ---------- Fade-in on scroll ---------- */
-      const io = new IntersectionObserver(entries => entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }), { threshold: 0.08 });
-      $$('.reveal').forEach(el => io.observe(el));
+      // Highlight the section being viewed and update scroll progress.
+      let currentIndex = -1;
+      let ticking = false;
+      function updateScroll() {
+        const viewPosition = window.scrollY + 120;
+        let current = 0;
+        sections.forEach((section, index) => {
+          if (section && section.offsetTop <= viewPosition) current = index;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = links.length - 1;
+        if (current !== currentIndex) {
+          currentIndex = current;
+          links.forEach((link, index) => link.classList.toggle('active', current === index));
+          const active = links[current];
+          if (active) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - bar.offsetLeft - bar.clientWidth / 2 + active.offsetWidth / 2; }
+        }
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        $('#progress').style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); } }, {passive:true});
+      updateScroll();
+
+      // The sorting demo uses game records from our uploaded CSV.
+      const originalGames = [{"name": "Wii Sports", "sales": 82.74}, {"name": "Animal Crossing: New Horizons", "sales": 50.29}, {"name": "Super Mario Bros.", "sales": 40.24}, {"name": "Mario Kart Wii", "sales": 35.82}, {"name": "Pokemon Red/Pokemon Blue", "sales": 31.37}, {"name": "Tetris", "sales": 30.26}, {"name": "New Super Mario Bros.", "sales": 30.01}];
+      let demoGames = [];
+      function drawDemo() {
+        const container = $('#demo-bars');
+        container.replaceChildren();
+        const maxSale = Math.max(...originalGames.map(game => game.sales));
+        demoGames.forEach(game => {
+          const item = document.createElement('div');
+          const header = document.createElement('div');
+          header.className = 'demo-item-header';
+          const name = document.createElement('span');
+          name.textContent = game.name;
+          const sales = document.createElement('strong');
+          sales.textContent = game.sales.toFixed(2) + 'M';
+          header.append(name, sales);
+          const track = document.createElement('div');
+          track.className = 'demo-track';
+          const fill = document.createElement('div');
+          fill.className = 'demo-fill';
+          fill.style.width = (100 * game.sales / maxSale).toFixed(2) + '%';
+          track.appendChild(fill);
+          item.append(header, track);
+          container.appendChild(item);
+        });
+      }
+      function shuffleGames() {
+        demoGames = originalGames.map(game => ({...game}));
+        for (let i = demoGames.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [demoGames[i], demoGames[j]] = [demoGames[j], demoGames[i]];
+        }
+        $('#demo-status').textContent = 'Games shuffled.';
+        drawDemo();
+      }
+      function insertionSort(games) {
+        for (let i = 1; i < games.length; i++) {
+          const key = games[i];
+          let j = i - 1;
+          while (j >= 0 && games[j].sales < key.sales) {
+            games[j + 1] = games[j];
+            j--;
+          }
+          games[j + 1] = key;
+        }
+      }
+      function heapify(games, size, rootIndex) {
+        while (true) {
+          let smallest = rootIndex;
+          const left = 2 * rootIndex + 1;
+          const right = 2 * rootIndex + 2;
+          if (left < size && games[left].sales < games[smallest].sales) smallest = left;
+          if (right < size && games[right].sales < games[smallest].sales) smallest = right;
+          if (smallest === rootIndex) return;
+          [games[smallest], games[rootIndex]] = [games[rootIndex], games[smallest]];
+          rootIndex = smallest;
+        }
+      }
+      function heapSort(games) {
+        for (let i = Math.floor(games.length/2) - 1; i >= 0; i--) heapify(games,games.length,i);
+        for (let end = games.length - 1; end > 0; end--) {
+          [games[0],games[end]] = [games[end],games[0]];
+          heapify(games,end,0);
+        }
+      }
+      $('#shuffle-demo').addEventListener('click', shuffleGames);
+      $('#insertion-demo').addEventListener('click', () => {
+        insertionSort(demoGames);
+        $('#demo-status').textContent = 'Sorted with Insertion Sort.';
+        drawDemo();
+      });
+      $('#heap-demo').addEventListener('click', () => {
+        heapSort(demoGames);
+        $('#demo-status').textContent = 'Sorted with Heap Sort.';
+        drawDemo();
+      });
+      shuffleGames();
     })();
   </script>
 </body>

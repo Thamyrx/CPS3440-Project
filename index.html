@@ -1,12 +1,18 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CPS 3440 Algorithm Engineering Portfolio. Comparing sorting algorithms using video game sales.">
+
 <title>Video Game Sales | CPS 3440</title>
 
 <style>
+
+/* Website colors */
 
 :root {
     --bg: #f3f6fa;
@@ -39,7 +45,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 95px;
 }
 
 body {
@@ -51,6 +57,13 @@ body {
 
 a {
     color: var(--teal);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
 }
 
 h1, h2, h3, p {
@@ -80,57 +93,74 @@ h2, h3 {
 .navbar {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
     min-height: 72px;
 }
 
 .brand {
-    font-weight: 800;
-    color: var(--heading);
+    display: flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
+    color: var(--heading);
+    font-weight: 750;
     white-space: nowrap;
+}
+
+.brand-icon {
+    background: var(--navy);
+    color: white;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 12px;
 }
 
 nav {
     display: flex;
-    gap: 12px;
-    overflow-x: auto;
+    gap: 5px;
     flex: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+nav::-webkit-scrollbar {
+    display: none;
 }
 
 nav a {
     text-decoration: none;
+    color: var(--muted);
     font-size: 13px;
     font-weight: 650;
-    color: var(--muted);
+    padding: 9px;
     white-space: nowrap;
-    padding: 8px;
-    border-radius: 6px;
+    border-radius: 7px;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active {
     background: var(--soft);
     color: var(--heading);
 }
 
 button {
-    cursor: pointer;
     font: inherit;
+    cursor: pointer;
 }
 
 .theme-button {
-    border: 1px solid var(--border);
-    background: var(--surface);
     color: var(--heading);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
     border-radius: 8px;
-    padding: 9px 12px;
     font-size: 12px;
     white-space: nowrap;
 }
 
 #progress {
-    height: 3px;
     width: 0;
+    height: 3px;
     background: var(--gold);
 }
 
@@ -138,29 +168,30 @@ button {
 
 .hero {
     margin-top: 26px;
-    padding: 48px;
     background: linear-gradient(125deg, #18395c, #0d223b);
     color: white;
     border-radius: 18px;
+    padding: 48px;
     display: grid;
     grid-template-columns: 1.1fr 1fr;
-    gap: 35px;
+    gap: 32px;
     align-items: center;
+    box-shadow: 0 15px 35px #00000015;
 }
 
 .eyebrow {
-    color: #eec36c;
     font-size: 12px;
-    font-weight: 800;
+    color: #eec36c;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
 }
 
 .hero h1 {
-    font-size: clamp(36px, 4vw, 56px);
+    font-size: clamp(35px, 4vw, 56px);
     line-height: 1.1;
     letter-spacing: -1.8px;
-    margin: 16px 0;
+    margin: 16px 0 20px;
 }
 
 .hero p {
@@ -176,18 +207,22 @@ button {
 
 .btn {
     background: white;
-    color: #16324f;
+    color: var(--navy);
     text-decoration: none;
     border-radius: 8px;
     padding: 12px 18px;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 750;
+}
+
+.btn:hover {
+    opacity: 0.9;
 }
 
 .btn-outline {
     background: transparent;
-    border: 1px solid #ffffff80;
     color: white;
+    border: 1px solid #ffffff70;
 }
 
 .hero-chart {
@@ -199,11 +234,12 @@ button {
 
 .hero-chart h3 {
     color: white;
-    font-size: 15px;
+    font-size: 16px;
+    margin-bottom: 22px;
 }
 
 .hero-rank {
-    margin-bottom: 15px;
+    margin-bottom: 17px;
 }
 
 .hero-label {
@@ -215,15 +251,20 @@ button {
 }
 
 .hero-track {
-    background: #ffffff20;
     height: 8px;
-    border-radius: 10px;
+    background: #ffffff20;
+    border-radius: 20px;
 }
 
 .hero-fill {
     height: 8px;
     background: linear-gradient(90deg, #4ec7b1, #e9b451);
-    border-radius: 10px;
+    border-radius: 20px;
+}
+
+.hero-chart small {
+    color: #c6d6e7;
+    font-size: 11px;
 }
 
 /* Project statistics */
@@ -238,19 +279,19 @@ button {
 .stat {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
     padding: 20px;
+    border-radius: 12px;
 }
 
 .stat strong {
-    font-size: 28px;
-    color: var(--heading);
     display: block;
+    color: var(--heading);
+    font-size: 28px;
 }
 
 .stat span {
-    font-size: 13px;
     color: var(--muted);
+    font-size: 13px;
 }
 
 /* General sections */
@@ -259,31 +300,31 @@ button {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 15px;
-    margin: 18px 0;
     padding: 34px;
+    margin: 18px 0;
     box-shadow: 0 8px 25px #00000005;
 }
 
 .section-head {
     display: flex;
+    align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    align-items: center;
     border-bottom: 1px solid var(--border);
     margin-bottom: 20px;
     padding-bottom: 14px;
 }
 
 .section-head h2 {
-    font-size: 24px;
     margin: 0;
+    font-size: 24px;
 }
 
 .section-head span {
     color: var(--muted);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 750;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -295,11 +336,15 @@ button {
 }
 
 .card {
+    padding: 20px;
     background: var(--soft);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 20px;
     min-width: 0;
+}
+
+.card h3 {
+    margin-bottom: 10px;
 }
 
 .card p {
@@ -310,9 +355,13 @@ button {
     margin-bottom: 0;
 }
 
+.full-width {
+    grid-column: 1 / -1;
+}
+
 .note {
-    font-size: 13px;
     color: var(--muted);
+    font-size: 13px;
 }
 
 .tags {
@@ -322,110 +371,130 @@ button {
 }
 
 .tag {
-    background: var(--soft);
     border: 1px solid var(--border);
+    background: var(--surface);
     color: var(--heading);
-    border-radius: 6px;
     padding: 6px 10px;
+    border-radius: 7px;
     font-size: 12px;
     font-weight: 650;
 }
 
 .algorithm-number {
     color: var(--teal);
-    font-size: 12px;
     font-weight: 800;
+    font-size: 12px;
     letter-spacing: 1px;
+    margin-bottom: 8px;
 }
 
 details {
-    border: 1px solid var(--border);
+    margin-top: 15px;
     background: var(--surface);
-    border-radius: 8px;
-    margin-top: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
 }
 
 summary {
-    padding: 12px;
     color: var(--teal);
-    font-weight: 700;
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 750;
+    padding: 12px 15px;
     cursor: pointer;
 }
 
 pre {
-    font-size: 12px;
     padding: 16px;
+    margin: 0;
     overflow-x: auto;
     color: var(--text);
-    margin: 0;
+    font: 12px/1.7 Consolas, monospace;
 }
 
-/* Tables */
+/* Tables and benchmark figures */
 
 .table-scroll {
     overflow-x: auto;
+    margin: 12px 0;
 }
 
 table {
-    border-collapse: collapse;
     width: 100%;
-    font-size: 14px;
+    border-collapse: collapse;
     text-align: left;
+    font-size: 14px;
 }
 
 th, td {
     padding: 13px;
     border-bottom: 1px solid var(--border);
+    white-space: nowrap;
 }
 
 th {
     background: var(--soft);
     color: var(--heading);
-    white-space: nowrap;
+    font-size: 12px;
 }
 
 td:first-child {
-    font-weight: 650;
+    font-weight: 700;
     color: var(--heading);
 }
 
-/* Benchmark graphs */
+tbody tr:hover {
+    background: var(--soft);
+}
 
 .graph-card {
+    margin: 20px 0;
+    padding: 20px;
     background: var(--soft);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 20px;
-    margin: 20px 0;
 }
 
 .graph-card img {
+    display: block;
     width: 100%;
     height: auto;
     background: white;
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
 }
 
 .graph-card figcaption {
-    font-size: 13px;
-    color: var(--muted);
     margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
 }
 
-/* Heap tree */
+.result-heading {
+    margin-top: 28px;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.passed {
+    color: var(--teal);
+    font-weight: 750;
+}
+
+/* Heap visualization */
 
 .heap-tree {
     margin-top: 20px;
-    padding: 20px;
+    padding: 22px;
     background: var(--soft);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
 .heap-tree svg {
-    width: 100%;
-    max-width: 600px;
     display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
     margin: auto;
 }
 
@@ -443,7 +512,7 @@ td:first-child {
 .heap-tree text {
     fill: var(--heading);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 750;
     text-anchor: middle;
     dominant-baseline: middle;
 }
@@ -458,13 +527,13 @@ td:first-child {
 }
 
 .demo-button {
-    background: #16324f;
+    border: 1px solid var(--navy);
+    border-radius: 8px;
+    background: var(--navy);
     color: white;
     padding: 10px 15px;
-    border: none;
-    border-radius: 8px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 750;
 }
 
 .demo-button:hover {
@@ -472,9 +541,13 @@ td:first-child {
 }
 
 .demo-button.secondary {
-    background: var(--soft);
+    background: var(--surface);
+    border-color: var(--border);
     color: var(--heading);
-    border: 1px solid var(--border);
+}
+
+.demo-button.secondary:hover {
+    background: var(--soft);
 }
 
 .demo-item {
@@ -484,61 +557,63 @@ td:first-child {
 .demo-label {
     display: flex;
     justify-content: space-between;
-    gap: 15px;
+    gap: 12px;
+    margin-bottom: 6px;
     font-size: 13px;
     font-weight: 650;
-    margin-bottom: 5px;
+    color: var(--heading);
 }
 
 .demo-track {
     height: 11px;
     background: var(--border);
-    border-radius: 10px;
+    border-radius: 20px;
     overflow: hidden;
 }
 
 .demo-fill {
     height: 100%;
     background: linear-gradient(90deg, #12827d, #52b6a6);
-    border-radius: 10px;
+    border-radius: 20px;
+    transition: width 0.3s;
 }
 
 #demo-status {
+    font-size: 13px;
     color: var(--muted);
-    font-size: 14px;
 }
 
-/* Team and resources */
+/* Team and project resources */
 
 .team {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
 }
 
 .member {
-    background: var(--soft);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 10px;
     text-align: center;
+    padding: 20px 10px;
+    border: 1px solid var(--border);
+    background: var(--soft);
+    border-radius: 12px;
 }
 
 .avatar {
-    display: grid;
-    place-items: center;
-    margin: 0 auto 10px;
     width: 50px;
     height: 50px;
+    margin: 0 auto 10px;
+    display: grid;
+    place-items: center;
     border-radius: 50%;
     background: linear-gradient(135deg, #16324f, #12827d);
     color: white;
-    font-weight: 800;
+    font-weight: 750;
 }
 
 .member h3 {
     font-size: 15px;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
 }
 
 .member p {
@@ -551,22 +626,27 @@ td:first-child {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     padding: 12px 0;
-    border-bottom: 1px solid var(--border);
     font-size: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.resource:last-child {
+    border-bottom: none;
 }
 
 footer {
-    padding: 30px;
+    padding: 30px 10px;
     text-align: center;
-    color: var(--muted);
     font-size: 13px;
+    color: var(--muted);
 }
 
 /* Mobile layout */
 
 @media (max-width: 850px) {
+
     .hero, .grid {
         grid-template-columns: 1fr;
     }
@@ -579,18 +659,23 @@ footer {
         display: none;
     }
 
-    .team {
-        grid-template-columns: repeat(2, 1fr);
+    .section {
+        padding: 24px;
     }
 
-    .section {
-        padding: 23px;
+    .team {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 500px) {
+
     .container {
         padding: 0 12px;
+    }
+
+    .navbar {
+        gap: 8px;
     }
 
     .stats {
@@ -608,9 +693,29 @@ footer {
     .stat span {
         font-size: 10px;
     }
+
+    .section {
+        padding: 19px;
+    }
+
+    .hero {
+        padding: 25px 20px;
+    }
+
+    .graph-card {
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
 }
 
 </style>
+
 </head>
 
 <body>
@@ -618,11 +723,15 @@ footer {
 <!-- Navigation -->
 
 <header class="topbar">
+
     <div class="container navbar">
 
-        <a class="brand" href="#home">VG | CPS 3440</a>
+        <a class="brand" href="#home">
+            <span class="brand-icon">VG</span>
+            CPS 3440
+        </a>
 
-        <nav>
+        <nav aria-label="Project sections">
             <a href="#home">Home</a>
             <a href="#problem">Problem</a>
             <a href="#dataset">Dataset</a>
@@ -630,19 +739,24 @@ footer {
             <a href="#algorithms">Algorithms</a>
             <a href="#complexity">Complexity</a>
             <a href="#results">Results</a>
+            <a href="#tests">Tests</a>
             <a href="#demo">Demo</a>
             <a href="#technologies">Tools</a>
             <a href="#team">Team</a>
             <a href="#resources">Resources</a>
         </nav>
 
-        <button class="theme-button" id="theme">
+        <button class="theme-button"
+                id="theme"
+                type="button"
+                aria-pressed="false">
             Dark mode
         </button>
 
     </div>
 
-    <div id="progress"></div>
+    <div id="progress" aria-hidden="true"></div>
+
 </header>
 
 <div class="container">
@@ -652,6 +766,7 @@ footer {
 <section class="hero" id="home">
 
     <div>
+
         <div class="eyebrow">
             CPS 3440 · Algorithm Engineering Portfolio
         </div>
@@ -659,11 +774,18 @@ footer {
         <h1>Sorting video games by global sales.</h1>
 
         <p>
-            We compare Insertion Sort, Heap Sort, and Bucket Sort
-            using a dataset of 16,640 video game records.
+            Our project compares Insertion Sort, Heap Sort,
+            and Bucket Sort using a dataset of 16,640 video
+            game records.
+        </p>
+
+        <p>
+            We want to understand how each algorithm performs
+            when the number of records increases.
         </p>
 
         <div class="hero-buttons">
+
             <a class="btn" href="#algorithms">
                 View Algorithms
             </a>
@@ -671,7 +793,9 @@ footer {
             <a class="btn btn-outline" href="#demo">
                 Try Sorting Demo
             </a>
+
         </div>
+
     </div>
 
     <div class="hero-chart">
@@ -729,14 +853,15 @@ footer {
         </div>
 
         <small>
-            Global sales from our supplied CSV · Millions of copies
+            Global sales from our updated dataset.
+            Values are in millions of copies.
         </small>
 
     </div>
 
 </section>
 
-<!-- Project statistics -->
+<!-- Project summary -->
 
 <div class="stats">
 
@@ -747,7 +872,7 @@ footer {
 
     <div class="stat">
         <strong>11</strong>
-        <span>Data columns</span>
+        <span>Dataset columns</span>
     </div>
 
     <div class="stat">
@@ -759,7 +884,7 @@ footer {
 
 <main>
 
-<!-- Problem -->
+<!-- Problem statement -->
 
 <section class="section" id="problem">
 
@@ -769,15 +894,16 @@ footer {
     </div>
 
     <p>
-        Our dataset contains 16,640 video game records.
-        We want to organize the games from highest to lowest
-        global sales and compare the performance of different
-        sorting algorithms.
+        Video game sales data contains thousands of records.
+        Organizing this information manually would take a lot
+        of time.
     </p>
 
     <p>
-        We also want to understand how execution time changes
-        when the number of records increases.
+        Our goal is to sort the games from highest to lowest
+        global sales and compare three different sorting
+        algorithms. We also want to see which algorithm works
+        better with small and large datasets.
     </p>
 
 </section>
@@ -794,10 +920,17 @@ footer {
     <div class="grid">
 
         <div>
+
             <p>
-                We use the Video Game Sales dataset from Kaggle
-                created by Gregory Smith. Our group added 40
-                more games to the original dataset.
+                We use the Video Game Sales dataset created
+                by Gregory Smith on Kaggle. Our group added
+                40 more games to the original dataset.
+            </p>
+
+            <p>
+                The dataset contains information about game
+                names, platforms, genres, publishers, and
+                sales in different regions.
             </p>
 
             <div class="tags">
@@ -813,34 +946,42 @@ footer {
                 <span class="tag">Other_Sales</span>
                 <span class="tag">Global_Sales</span>
             </div>
+
         </div>
 
         <div class="card">
 
-            <p><strong>Records:</strong> 16,640</p>
-
+            <p><strong>Total records:</strong> 16,640</p>
             <p><strong>Columns:</strong> 11</p>
-
+            <p><strong>Platforms:</strong> 34</p>
+            <p><strong>Genres:</strong> 15</p>
             <p><strong>Sorting field:</strong> Global_Sales</p>
+            <p><strong>Order:</strong> Descending</p>
+            <p><strong>Unit:</strong> Millions of copies</p>
 
-            <p><strong>Order:</strong> Highest to lowest</p>
+            <p>
+                <a href="https://www.kaggle.com/datasets/gregorut/videogamesales"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Original Kaggle Dataset
+                </a>
+            </p>
 
-            <p><strong>Sales unit:</strong> Millions of copies</p>
-
-            <a href="https://www.kaggle.com/datasets/gregorut/videogamesales"
-               target="_blank" rel="noopener noreferrer">
-                Original Kaggle Dataset
-            </a>
-
-            <p style="margin-top:10px">
+            <p>
                 <a href="data/vgsalesUpdated.csv">
-                    Download Our Updated Dataset
+                    Updated Dataset
                 </a>
             </p>
 
         </div>
 
     </div>
+
+    <p class="note" style="margin-top:18px">
+        Some values needed cleaning before sorting.
+        For example, our loaders convert the sales value
+        50,29 into 50.29.
+    </p>
 
 </section>
 
@@ -856,31 +997,34 @@ footer {
     <div class="grid">
 
         <div class="card">
-            <h3>01 · Load the Dataset</h3>
-            <p>Read the video game records from our CSV file.</p>
+            <h3>01 · Load the Data</h3>
+            <p>
+                Read the video game records from the CSV file
+                and prepare the global sales values.
+            </p>
         </div>
 
         <div class="card">
-            <h3>02 · Sort the Games</h3>
+            <h3>02 · Sort the Data</h3>
             <p>
                 Use Insertion Sort, Heap Sort, and Bucket Sort
-                to organize global sales.
+                to organize the sales from highest to lowest.
             </p>
         </div>
 
         <div class="card">
-            <h3>03 · Test Performance</h3>
+            <h3>03 · Run the Experiments</h3>
             <p>
-                Measure runtime and the comparisons, shifts,
-                or swaps recorded by our Java programs.
+                Measure execution time and examine comparison
+                and data movement counts at different input sizes.
             </p>
         </div>
 
         <div class="card">
-            <h3>04 · Compare Results</h3>
+            <h3>04 · Compare the Results</h3>
             <p>
-                Compare the performance of the algorithms
-                at different input sizes.
+                Use tables and graphs to understand the strengths
+                and limitations of each algorithm.
             </p>
         </div>
 
@@ -894,8 +1038,13 @@ footer {
 
     <div class="section-head">
         <h2>Algorithms</h2>
-        <span>Java and Python implementations</span>
+        <span>Java and Python</span>
     </div>
+
+    <p>
+        All three algorithms use global sales as the sorting key.
+        The final ranking goes from highest to lowest sales.
+    </p>
 
     <div class="grid">
 
@@ -908,9 +1057,10 @@ footer {
             <h3>Insertion Sort</h3>
 
             <p>
-                Insertion Sort moves each game into its correct
-                position by shifting games with lower sales.
-                It is simple but becomes slower with larger datasets.
+                Insertion Sort takes each element and moves it
+                into the correct position. It is simple to
+                implement and works well with small datasets.
+                However, it becomes slower with larger inputs.
             </p>
 
             <div class="tags">
@@ -919,27 +1069,27 @@ footer {
             </div>
 
             <details>
+
                 <summary>View Pseudocode</summary>
 
-<pre>
-INSERTION_SORT(games)
+<pre><code>INSERTION_SORT(A)
 
-FOR i = 1 TO length(games) - 1
+FOR i = 1 TO length(A) - 1
 
-    key = games[i]
+    key = A[i]
     j = i - 1
 
-    WHILE j &gt;= 0 AND games[j].sales &lt; key.sales
+    WHILE j &gt;= 0 AND A[j].sales &lt; key.sales
 
-        games[j + 1] = games[j]
+        A[j + 1] = A[j]
         j = j - 1
 
     END WHILE
 
-    games[j + 1] = key
+    A[j + 1] = key
 
-END FOR
-</pre>
+END FOR</code></pre>
+
             </details>
 
         </article>
@@ -953,8 +1103,9 @@ END FOR
             <h3>Heap Sort</h3>
 
             <p>
-                Heap Sort builds a Min Heap and moves the smallest
-                remaining value to the end of the array.
+                Heap Sort uses a Min Heap. The smallest value
+                is moved to the end of the array, and the heap
+                is rebuilt until all elements are sorted.
                 This produces descending order.
             </p>
 
@@ -964,26 +1115,28 @@ END FOR
             </div>
 
             <details>
+
                 <summary>View Pseudocode</summary>
 
-<pre>
-HEAP_SORT(games)
+<pre><code>HEAP_SORT(A)
 
-n = length(games)
+n = length(A)
 
 FOR i = floor(n / 2) - 1 DOWN TO 0
-    HEAPIFY(games, n, i)
+
+    HEAPIFY(A, n, i)
+
 END FOR
 
 FOR end = n - 1 DOWN TO 1
 
-    SWAP(games[0], games[end])
-    HEAPIFY(games, end, 0)
+    SWAP(A[0], A[end])
+    HEAPIFY(A, end, 0)
 
 END FOR
 
 
-HEAPIFY(games, size, root)
+HEAPIFY(A, size, root)
 
 WHILE TRUE
 
@@ -992,14 +1145,14 @@ WHILE TRUE
     right = 2 * root + 2
 
     IF left &lt; size AND
-       games[left].sales &lt; games[smallest].sales
+       A[left].sales &lt; A[smallest].sales
 
         smallest = left
 
     END IF
 
     IF right &lt; size AND
-       games[right].sales &lt; games[smallest].sales
+       A[right].sales &lt; A[smallest].sales
 
         smallest = right
 
@@ -1009,39 +1162,48 @@ WHILE TRUE
         RETURN
     END IF
 
-    SWAP(games[root], games[smallest])
+    SWAP(A[root], A[smallest])
     root = smallest
 
-END WHILE
-</pre>
+END WHILE</code></pre>
+
             </details>
 
         </article>
 
         <!-- Standard Bucket Sort -->
 
-        <article class="card">
+        <article class="card full-width">
 
             <div class="algorithm-number">03 / PYTHON</div>
 
-            <h3>Standard Bucket Sort</h3>
+            <h3>Bucket Sort</h3>
 
             <p>
-                Standard Bucket Sort divides the sales values
-                into buckets. It uses Insertion Sort to organize
-                the values inside each bucket.
+                Bucket Sort divides the sales values into
+                different groups called buckets. Each bucket
+                is sorted using Insertion Sort. After that,
+                the buckets are combined to create the sorted list.
+            </p>
+
+            <p>
+                Our implementation uses the standard version
+                of Bucket Sort. The Python function returns
+                values in ascending order, so we reverse the
+                result for descending order.
             </p>
 
             <div class="tags">
                 <span class="tag">Expected: O(n + k)</span>
+                <span class="tag">Worst: O(n² + k)</span>
                 <span class="tag">Space: O(n + k)</span>
             </div>
 
             <details>
+
                 <summary>View Pseudocode</summary>
 
-<pre>
-BUCKET_SORT(A)
+<pre><code>BUCKET_SORT(A)
 
 n = length(A)
 
@@ -1066,121 +1228,66 @@ FOR value IN A
     normalized =
         (value - minimum) / (range + 1e-9)
 
-    index = min(floor(k * normalized), k - 1)
+    index =
+        min(floor(k * normalized), k - 1)
 
     ADD value TO buckets[index]
 
 END FOR
 
+result = empty list
+
 FOR each bucket
 
     INSERTION_SORT_ASCENDING(bucket)
 
-END FOR
+    ADD bucket elements TO result
 
-result = CONCATENATE all buckets
+END FOR
 
 RETURN result
 
-// Reverse result for descending ranking
-</pre>
-            </details>
 
-        </article>
+INSERTION_SORT_ASCENDING(bucket)
 
-        <!-- Log-adaptive Bucket Sort -->
+FOR i = 1 TO length(bucket) - 1
 
-        <article class="card">
+    key = bucket[i]
+    j = i - 1
 
-            <div class="algorithm-number">03B / PYTHON</div>
+    WHILE j &gt;= 0 AND bucket[j] &gt; key
 
-            <h3>Log-adaptive Bucket Sort</h3>
+        bucket[j + 1] = bucket[j]
+        j = j - 1
 
-            <p>
-                This version uses a logarithmic transformation
-                to distribute sales values across buckets.
-                Python's built-in sort organizes each bucket.
-            </p>
+    END WHILE
 
-            <div class="tags">
-                <span class="tag">Expected: O(n + k)</span>
-                <span class="tag">Space: O(n + k)</span>
-            </div>
-
-            <details>
-                <summary>View Pseudocode</summary>
-
-<pre>
-LOG_ADAPTIVE_BUCKET_SORT(A)
-
-n = length(A)
-
-IF n &lt;= 1
-    RETURN copy(A)
-END IF
-
-k = n
-
-logs = log(1 + value) FOR value IN A
-
-minimum = min(logs)
-maximum = max(logs)
-range = maximum - minimum
-
-IF range == 0
-    RETURN copy(A)
-END IF
-
-CREATE k empty buckets
-
-FOR i = 0 TO n - 1
-
-    normalized =
-        (logs[i] - minimum) / (range + 1e-9)
-
-    index = min(floor(k * normalized), k - 1)
-
-    ADD A[i] TO buckets[index]
+    bucket[j + 1] = key
 
 END FOR
 
-FOR each bucket
+// Reverse the final result for descending order.</code></pre>
 
-    SORT_ASCENDING(bucket)
-
-END FOR
-
-result = CONCATENATE all buckets
-
-RETURN result
-
-// Reverse result for descending ranking
-</pre>
             </details>
 
         </article>
 
     </div>
 
-    <p class="note" style="margin-top:18px">
-        Both Bucket Sort versions are implemented in Python.
-        They return numeric sales values in ascending order.
-        Our runner reverses the output for descending ranking.
-    </p>
-
-    <!-- Min Heap visualization -->
+    <!-- Min Heap example -->
 
     <div class="heap-tree">
 
         <h3>Min Heap Visualization</h3>
 
         <p class="note">
-            Example using seven global sales values from our dataset.
+            This example shows seven global sales values
+            from our dataset. The smallest value is at the root.
         </p>
 
         <svg viewBox="0 0 600 290"
              role="img"
-             aria-label="Example Min Heap">
+             aria-label="Min Heap with seven video game sales values">
 
             <line x1="300" y1="40" x2="150" y2="130"/>
             <line x1="300" y1="40" x2="450" y2="130"/>
@@ -1245,33 +1352,25 @@ RETURN result
 
                 <tr>
                     <td>Insertion Sort</td>
-                    <td>O(n)</td>
-                    <td>O(n²)</td>
-                    <td>O(n²)</td>
+                    <td>Θ(n)</td>
+                    <td>Θ(n²)</td>
+                    <td>Θ(n²)</td>
                     <td>O(1)</td>
                 </tr>
 
                 <tr>
                     <td>Heap Sort</td>
-                    <td>O(n)*</td>
-                    <td>O(n log n)</td>
-                    <td>O(n log n)</td>
+                    <td>Θ(n)*</td>
+                    <td>Θ(n log n)</td>
+                    <td>Θ(n log n)</td>
                     <td>O(1)</td>
                 </tr>
 
                 <tr>
-                    <td>Standard Bucket Sort</td>
+                    <td>Bucket Sort</td>
                     <td>O(n + k)</td>
                     <td>O(n + k)**</td>
                     <td>O(n² + k)</td>
-                    <td>O(n + k)</td>
-                </tr>
-
-                <tr>
-                    <td>Log-adaptive Bucket Sort</td>
-                    <td>O(n + k)</td>
-                    <td>O(n + k)**</td>
-                    <td>O(n log n + k)</td>
                     <td>O(n + k)</td>
                 </tr>
 
@@ -1281,24 +1380,30 @@ RETURN result
 
     </div>
 
-    <p class="note" style="margin-top:15px">
-        n = number of records. k = number of buckets,
-        which defaults to n in our Python implementation.
+    <p class="note">
+        n = Number of records.
+        k = Number of buckets, which defaults to n.
     </p>
 
     <p class="note">
-        * Our Heap Sort can run in linear time when all values
-        are equal.
+        * Our iterative Heap Sort can run in linear time
+        when all values are equal.
     </p>
 
     <p class="note">
         ** Bucket Sort can achieve expected linear time when
-        the values are distributed sufficiently evenly.
+        values are distributed sufficiently evenly among
+        the buckets and k is proportional to n.
+    </p>
+
+    <p class="note">
+        Extra space refers to the sorting algorithm itself,
+        not the memory used to load the CSV file.
     </p>
 
 </section>
 
-<!-- Benchmark Results -->
+<!-- Benchmark results -->
 
 <section class="section" id="results">
 
@@ -1308,12 +1413,41 @@ RETURN result
     </div>
 
     <p>
-        We tested the algorithms using four input sizes:
-        100, 1,000, 10,000, and 16,640 records.
-        Each input size was tested five times.
+        We compared the three algorithms using 100, 1,000,
+        10,000, and 16,640 records.
     </p>
 
-    <h3>Average Execution Time</h3>
+    <p>
+        Our runtime verification used five trials for each
+        input size, three warm-up runs, and the same seeded
+        shuffled samples.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Experiment Setup</h3>
+            <p><strong>Input sizes:</strong> Four</p>
+            <p><strong>Measured trials:</strong> Five per size</p>
+            <p><strong>Warm-up runs:</strong> Three</p>
+            <p><strong>Input:</strong> Shuffled sales data</p>
+        </div>
+
+        <div class="card">
+            <h3>Runtime Environment</h3>
+            <p><strong>Java:</strong> OpenJDK 21</p>
+            <p><strong>Python:</strong> Python 3.13</p>
+            <p><strong>Operating system:</strong> Linux</p>
+            <p><strong>Runtime unit:</strong> Milliseconds</p>
+        </div>
+
+    </div>
+
+    <!-- Runtime table -->
+
+    <h3 class="result-heading">
+        Average Execution Time (ms)
+    </h3>
 
     <div class="table-scroll">
 
@@ -1321,11 +1455,10 @@ RETURN result
 
             <thead>
                 <tr>
-                    <th>Records</th>
+                    <th>Input Size</th>
                     <th>Insertion Sort</th>
                     <th>Heap Sort</th>
-                    <th>Standard Bucket</th>
-                    <th>Log-adaptive Bucket</th>
+                    <th>Bucket Sort</th>
                 </tr>
             </thead>
 
@@ -1333,34 +1466,30 @@ RETURN result
 
                 <tr>
                     <td>100</td>
-                    <td>0.187 ms</td>
-                    <td>0.019 ms</td>
-                    <td>0.050 ms</td>
-                    <td>0.044 ms</td>
+                    <td>0.007</td>
+                    <td>0.010</td>
+                    <td>0.050</td>
                 </tr>
 
                 <tr>
                     <td>1,000</td>
-                    <td>2.485 ms</td>
-                    <td>0.151 ms</td>
-                    <td>0.775 ms</td>
-                    <td>0.334 ms</td>
+                    <td>0.436</td>
+                    <td>0.109</td>
+                    <td>0.885</td>
                 </tr>
 
                 <tr>
                     <td>10,000</td>
-                    <td>51.156 ms</td>
-                    <td>1.515 ms</td>
-                    <td>3.358 ms</td>
-                    <td>3.042 ms</td>
+                    <td>50.698</td>
+                    <td>1.490</td>
+                    <td>3.361</td>
                 </tr>
 
                 <tr>
                     <td>16,640</td>
-                    <td>152.383 ms</td>
-                    <td>2.715 ms</td>
-                    <td>5.816 ms</td>
-                    <td>14.830 ms</td>
+                    <td>160.396</td>
+                    <td>2.859</td>
+                    <td>5.953</td>
                 </tr>
 
             </tbody>
@@ -1374,17 +1503,27 @@ RETURN result
         <h3>Runtime Comparison</h3>
 
         <img src="figures/runtime_comparison.png"
-             alt="Runtime comparison of all four sorting implementations"
+             alt="Execution time comparison of Insertion Sort, Heap Sort and Bucket Sort"
              loading="lazy">
 
         <figcaption>
-            Average execution time in milliseconds for
-            all four sorting implementations.
+            Figure 1. Average runtime from our local verification.
+            The vertical axis uses a logarithmic scale.
         </figcaption>
 
     </figure>
 
-    <h3>Average Comparisons</h3>
+    <p class="note">
+        CSV loading and correctness checks are excluded from
+        runtime measurements. Java sorts full game records,
+        while Python sorts numeric sales values.
+    </p>
+
+    <!-- Comparisons table -->
+
+    <h3 class="result-heading">
+        Average Number of Comparisons
+    </h3>
 
     <div class="table-scroll">
 
@@ -1392,36 +1531,43 @@ RETURN result
 
             <thead>
                 <tr>
-                    <th>Records</th>
+                    <th>Input Size</th>
                     <th>Insertion Sort</th>
                     <th>Heap Sort</th>
+                    <th>Bucket Sort</th>
                 </tr>
             </thead>
 
             <tbody>
+
                 <tr>
                     <td>100</td>
-                    <td>2,559.4</td>
+                    <td>2,634.4</td>
                     <td>1,030.0</td>
+                    <td>1,828.6</td>
                 </tr>
 
                 <tr>
                     <td>1,000</td>
-                    <td>247,724.6</td>
+                    <td>245,479.8</td>
                     <td>16,822.2</td>
+                    <td>168,948.9</td>
                 </tr>
 
                 <tr>
                     <td>10,000</td>
-                    <td>24,499,426.6</td>
+                    <td>24,495,927.2</td>
                     <td>235,264.8</td>
+                    <td>15,844,986.9</td>
                 </tr>
 
                 <tr>
                     <td>16,640</td>
-                    <td>67,981,725.6</td>
+                    <td>67,685,298.0</td>
                     <td>414,743.6</td>
+                    <td>45,005,596.0</td>
                 </tr>
+
             </tbody>
 
         </table>
@@ -1430,20 +1576,24 @@ RETURN result
 
     <figure class="graph-card">
 
-        <h3>Number of Comparisons</h3>
+        <h3>Comparison Counts</h3>
 
         <img src="figures/comparisons_comparison.png"
-             alt="Java Insertion Sort and Heap Sort comparison counts"
+             alt="Average comparison counts for all three sorting algorithms"
              loading="lazy">
 
         <figcaption>
-            Average comparison counts recorded by our
-            Java implementations.
+            Figure 2. Comparison counts from the technical
+            paper and team presentation.
         </figcaption>
 
     </figure>
 
-    <h3>Average Shifts and Swaps</h3>
+    <!-- Swaps and shifts table -->
+
+    <h3 class="result-heading">
+        Average Shifts and Swaps
+    </h3>
 
     <div class="table-scroll">
 
@@ -1451,9 +1601,10 @@ RETURN result
 
             <thead>
                 <tr>
-                    <th>Records</th>
+                    <th>Input Size</th>
                     <th>Insertion Sort Shifts</th>
                     <th>Heap Sort Swaps</th>
+                    <th>Bucket Sort Reported Swaps</th>
                 </tr>
             </thead>
 
@@ -1461,26 +1612,30 @@ RETURN result
 
                 <tr>
                     <td>100</td>
-                    <td>2,464.6</td>
+                    <td>2,538.2</td>
                     <td>581.2</td>
+                    <td>1,739.8</td>
                 </tr>
 
                 <tr>
                     <td>1,000</td>
-                    <td>246,732.6</td>
+                    <td>244,486.6</td>
                     <td>9,045.8</td>
+                    <td>167,980.5</td>
                 </tr>
 
                 <tr>
                     <td>10,000</td>
-                    <td>24,489,437.4</td>
+                    <td>24,485,935.2</td>
                     <td>124,073.2</td>
+                    <td>15,835,074.1</td>
                 </tr>
 
                 <tr>
                     <td>16,640</td>
-                    <td>67,965,097.2</td>
+                    <td>67,668,665.8</td>
                     <td>217,992.2</td>
+                    <td>44,989,096.6</td>
                 </tr>
 
             </tbody>
@@ -1489,48 +1644,227 @@ RETURN result
 
     </div>
 
-    <p class="note" style="margin-top:15px">
-        The Python Bucket Sort programs do not measure
-        comparisons or swaps.
+    <figure class="graph-card">
+
+        <h3>Data Movement Comparison</h3>
+
+        <img src="figures/movements_comparison.png"
+             alt="Average shifts and swaps for Insertion Sort, Heap Sort and Bucket Sort"
+             loading="lazy">
+
+        <figcaption>
+            Figure 3. Data movements reported by the team.
+            Shifts and swaps are different operations.
+        </figcaption>
+
+    </figure>
+
+    <p class="note">
+        The comparison and movement counts come from the
+        earlier paper and team presentation, not the local
+        runtime experiment. Java transcription errors were
+        corrected using the earlier paper.
     </p>
 
-    <div class="card" style="margin-top:20px">
+    <p class="note">
+        The Bucket Sort counts are team-reported measurements.
+        Our supplied Python function does not include operation
+        counters, and a separate verification produced different
+        values. The counting method still needs confirmation.
+    </p>
+
+    <!-- Results discussion -->
+
+    <div class="card" style="margin-top:22px">
 
         <h3>What We Found</h3>
 
         <p>
+            Insertion Sort performed well with 100 records.
+            However, its execution time increased significantly
+            when we used larger datasets.
+        </p>
+
+        <p>
             Heap Sort had the lowest average execution time
-            when sorting the full dataset in our verification run.
-            Both Bucket Sort versions also performed better
-            than Insertion Sort at that input size.
+            with 1,000, 10,000, and 16,640 records in our
+            local experiment.
         </p>
 
         <p>
-            These measurements were collected on Linux using
-            OpenJDK 21 and Python 3.13, with the same seeded
-            shuffled samples.
+            Bucket Sort also performed better than Insertion Sort
+            with the full dataset. Its performance depends on
+            how the sales values are distributed among the buckets.
         </p>
 
         <p>
-            Java sorts full game records, while Python sorts
-            numeric sales values. Heap Sort and both Python
-            versions used three warm-up runs, while Insertion
-            Sort did not.
+            With the full dataset, Heap Sort took 2.859 ms,
+            Bucket Sort took 5.953 ms, and Insertion Sort
+            took 160.396 ms.
         </p>
 
         <p>
-            One unusually slow log-adaptive trial increased
-            its average execution time. These differences
-            should be considered when comparing the results.
+            The different programming languages and data
+            representations can affect execution time.
+            For this reason, our results should be understood
+            together with the theoretical complexity of each
+            algorithm.
         </p>
 
-        <a href="results/algorithm_comparison.csv">
-            View Complete Benchmark Results
+    </div>
+
+    <h3 class="result-heading">Benchmark Files</h3>
+
+    <div class="resource">
+        <strong>Runtime Measurements</strong>
+        <a href="results/verification_runtime.csv">
+            View CSV
         </a>
+    </div>
 
-        <p style="margin-top:10px">
-            <a href="results/bucket_sort_trials.csv">
-                View Python Benchmark Trials
+    <div class="resource">
+        <strong>Team Operation Counts</strong>
+        <a href="results/presentation_operations.csv">
+            View CSV
+        </a>
+    </div>
+
+    <div class="resource">
+        <strong>Bucket Sort Count Verification</strong>
+        <a href="results/bucket_operation_verification.csv">
+            View CSV
+        </a>
+    </div>
+
+    <div class="resource">
+        <strong>Benchmark Environment</strong>
+        <a href="results/comparison_environment.txt">
+            View Details
+        </a>
+    </div>
+
+    <div class="resource">
+        <strong>Measurement Sources</strong>
+        <a href="results/source_notes.md">
+            View Notes
+        </a>
+    </div>
+
+</section>
+
+<!-- Testing -->
+
+<section class="section" id="tests">
+
+    <div class="section-head">
+        <h2>Testing</h2>
+        <span>Algorithm correctness</span>
+    </div>
+
+    <p>
+        Before comparing the performance, we tested the
+        algorithms to make sure they produced the correct
+        sorting order.
+    </p>
+
+    <div class="table-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Test</th>
+                    <th>Description</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Insertion Sort</td>
+                    <td>Descending sorting order</td>
+                    <td class="passed">Passed</td>
+                </tr>
+
+                <tr>
+                    <td>Heap Sort</td>
+                    <td>Descending sorting order</td>
+                    <td class="passed">Passed</td>
+                </tr>
+
+                <tr>
+                    <td>Bucket Sort</td>
+                    <td>Expected sorting order</td>
+                    <td class="passed">Passed</td>
+                </tr>
+
+                <tr>
+                    <td>Empty Input</td>
+                    <td>Sorting an empty array</td>
+                    <td class="passed">Passed</td>
+                </tr>
+
+                <tr>
+                    <td>Single Element</td>
+                    <td>Sorting one value</td>
+                    <td class="passed">Passed</td>
+                </tr>
+
+                <tr>
+                    <td>Duplicate Values</td>
+                    <td>Games with equal sales</td>
+                    <td class="passed">Passed</td>
+                </tr>
+
+                <tr>
+                    <td>CSV Loading</td>
+                    <td>Load all 16,640 records</td>
+                    <td class="passed">Passed</td>
+                </tr>
+
+                <tr>
+                    <td>Data Cleaning</td>
+                    <td>Handle decimal-comma values</td>
+                    <td class="passed">Passed</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="card" style="margin-top:20px">
+
+        <h3>How to Run the Tests and Benchmarks</h3>
+
+        <p>
+            Open the repository in Visual Studio Code.
+            Make sure Java and Python are installed.
+        </p>
+
+        <pre><code>python -m pip install -r requirements.txt
+
+python benchmarks/run_comparison.py</code></pre>
+
+        <p style="margin-top:15px">
+            The benchmark script compiles the Java programs,
+            runs the Java and Python tests, and saves the
+            measurements in the results folder.
+        </p>
+
+        <p>
+            <a href="results/comparison_tests.txt">
+                View Saved Test Results
+            </a>
+        </p>
+
+        <p>
+            <a href="https://github.com/Thamyrx/CPS3440-Project/tree/main/tests"
+               target="_blank"
+               rel="noopener noreferrer">
+                View Test Source Code
             </a>
         </p>
 
@@ -1538,7 +1872,7 @@ RETURN result
 
 </section>
 
-<!-- Sorting Demo -->
+<!-- Interactive demo -->
 
 <section class="section" id="demo">
 
@@ -1548,35 +1882,42 @@ RETURN result
     </div>
 
     <p>
-        Shuffle the games and choose a sorting algorithm
-        to organize them from highest to lowest global sales.
+        Shuffle the video games and choose one of the three
+        sorting algorithms to see the games organized from
+        highest to lowest global sales.
     </p>
 
     <div class="demo-controls">
 
         <button class="demo-button secondary"
-                onclick="shuffleGames()">
+                id="shuffle-demo"
+                type="button">
             Shuffle Games
         </button>
 
         <button class="demo-button"
-                onclick="runSort('insertion')">
+                id="insertion-demo"
+                type="button">
             Insertion Sort
         </button>
 
         <button class="demo-button"
-                onclick="runSort('heap')">
+                id="heap-demo"
+                type="button">
             Heap Sort
         </button>
 
         <button class="demo-button"
-                onclick="runSort('bucket')">
+                id="bucket-demo"
+                type="button">
             Bucket Sort
         </button>
 
-        <button class="demo-button"
-                onclick="runSort('log')">
-            Log-adaptive Bucket Sort
+        <button class="demo-button secondary"
+                id="sound-demo"
+                type="button"
+                aria-pressed="false">
+            Sound: off
         </button>
 
     </div>
@@ -1597,24 +1938,28 @@ RETURN result
 
         <div class="card">
 
-            <h3>How to Use</h3>
+            <h3>How It Works</h3>
 
-            <p>1. Shuffle the video games.</p>
+            <p>1. Click Shuffle Games.</p>
 
-            <p>2. Choose a sorting algorithm.</p>
+            <p>2. Select a sorting algorithm.</p>
 
-            <p>3. See the games in descending order.</p>
+            <p>3. Check the final ranking.</p>
 
             <p>
-                This demonstration uses JavaScript versions
-                of our sorting algorithms so they can run
-                directly in the browser.
+                You can also turn on the sound to hear
+                a short tone when the sorting finishes.
             </p>
 
             <p class="note">
-                The demo uses a small sample from our CSV.
-                The benchmark results come from the Java and
-                Python programs, not the browser demo.
+                This demonstration uses JavaScript versions
+                of our algorithms and a small sample from
+                the updated dataset.
+            </p>
+
+            <p class="note">
+                The benchmark results come from our Java
+                and Python programs, not from this demo.
             </p>
 
         </div>
@@ -1629,20 +1974,24 @@ RETURN result
 
     <div class="section-head">
         <h2>Technologies</h2>
-        <span>Development tools</span>
+        <span>Tools used</span>
     </div>
 
     <div class="tags">
+
         <span class="tag">Java</span>
         <span class="tag">Python</span>
         <span class="tag">Pandas</span>
+        <span class="tag">Matplotlib</span>
         <span class="tag">HTML</span>
         <span class="tag">CSS</span>
         <span class="tag">JavaScript</span>
-        <span class="tag">GitHub</span>
-        <span class="tag">GitHub Pages</span>
         <span class="tag">Visual Studio Code</span>
         <span class="tag">PowerShell</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">GitHub Pages</span>
+
     </div>
 
 </section>
@@ -1659,33 +2008,81 @@ RETURN result
     <div class="team">
 
         <article class="member">
+
             <div class="avatar">AS</div>
+
             <h3>Alessandro Sanchez</h3>
-            <p>Heap Sort and Website</p>
+
+            <p>Heap Sort, Repository and Website</p>
+
         </article>
 
         <article class="member">
+
             <div class="avatar">AE</div>
+
             <h3>Andy Espinosa</h3>
-            <p>Technical Paper and Benchmarking</p>
+
+            <p>Insertion Sort, Benchmarking and Paper</p>
+
         </article>
 
         <article class="member">
+
             <div class="avatar">MH</div>
+
             <h3>Makayla Hall</h3>
+
             <p>Python Bucket Sort</p>
+
         </article>
 
         <article class="member">
+
             <div class="avatar">GR</div>
+
             <h3>Gianni Rivera</h3>
+
             <p>Team Member</p>
+
         </article>
 
     </div>
 
-    <p class="note" style="margin-top:15px">
-        See CONTRIBUTIONS.md for individual project contributions.
+    <p class="note" style="margin-top:18px">
+
+        More information about individual responsibilities
+        is available in our CONTRIBUTIONS.md file.
+
+    </p>
+
+</section>
+
+<!-- Conclusion -->
+
+<section class="section" id="conclusion">
+
+    <div class="section-head">
+        <h2>Conclusion</h2>
+        <span>What we learned</span>
+    </div>
+
+    <p>
+        This project helped us understand how sorting algorithms
+        work with a real dataset.
+    </p>
+
+    <p>
+        We learned that an algorithm that works well with a
+        small input may not be the best option for a larger
+        input. Heap Sort showed the best runtime with the
+        full dataset in our local experiment.
+    </p>
+
+    <p>
+        We also learned how to test our code, collect
+        performance measurements, create graphs, and present
+        our results using a GitHub Pages website.
     </p>
 
 </section>
@@ -1700,49 +2097,83 @@ RETURN result
     </div>
 
     <div class="resource">
+
         <strong>GitHub Repository</strong>
+
         <a href="https://github.com/Thamyrx/CPS3440-Project"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
             View Repository
         </a>
+
     </div>
 
     <div class="resource">
+
         <strong>Technical Paper</strong>
+
         <a href="https://docs.google.com/document/d/1k1unTnc7_C8-izOH7smAMdnRL6yeVNHqb5vJjyCIwc0/edit?tab=t.0"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
             Open Paper
         </a>
+
     </div>
 
     <div class="resource">
+
         <strong>Presentation</strong>
+
         <a href="https://kean0-my.sharepoint.com/:p:/g/personal/sanchezales_kean_edu/IQDkn4p2b89pRZNX-5xj58FeATGMIIOFww7TJ8L9PxTMYlQ?e=a0Utbu"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
             Open Presentation
         </a>
+
     </div>
 
     <div class="resource">
-        <strong>Benchmark Results</strong>
-        <a href="results/algorithm_comparison.csv">
+
+        <strong>Benchmark Source Code</strong>
+
+        <a href="https://github.com/Thamyrx/CPS3440-Project/tree/main/benchmarks"
+           target="_blank"
+           rel="noopener noreferrer">
+            View Benchmarks
+        </a>
+
+    </div>
+
+    <div class="resource">
+
+        <strong>Experimental Results</strong>
+
+        <a href="results/benchmark_summary.md">
             View Results
         </a>
+
     </div>
 
     <div class="resource">
-        <strong>Test Results</strong>
+
+        <strong>Testing Results</strong>
+
         <a href="results/comparison_tests.txt">
             View Tests
         </a>
+
     </div>
 
     <div class="resource">
+
         <strong>Team Contributions</strong>
+
         <a href="https://github.com/Thamyrx/CPS3440-Project/blob/main/CONTRIBUTIONS.md"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
             View Contributions
         </a>
+
     </div>
 
 </section>
@@ -1754,7 +2185,11 @@ RETURN result
     <a href="#home">Back to Top ↑</a>
 
     <p style="margin-top:15px">
-        CPS 3440 · Algorithm Engineering Portfolio · Fall 2026
+        CPS 3440 · Analysis of Algorithms · Fall 2026
+    </p>
+
+    <p>
+        Algorithm Engineering Portfolio
     </p>
 
 </footer>
@@ -1763,12 +2198,14 @@ RETURN result
 
 <script>
 
+"use strict";
+
 // Dark mode
 
 const root = document.documentElement;
 const themeButton = document.getElementById("theme");
 
-let savedTheme;
+let savedTheme = null;
 
 try {
     savedTheme = localStorage.getItem("theme");
@@ -1776,25 +2213,50 @@ try {
     savedTheme = null;
 }
 
-root.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+if (savedTheme === "dark" || savedTheme === "light") {
+
+    root.dataset.theme = savedTheme;
+
+} else {
+
+    root.dataset.theme =
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+
+}
 
 function updateTheme() {
 
+    const dark = root.dataset.theme === "dark";
+
     themeButton.textContent =
-        root.dataset.theme === "dark"
-        ? "Light mode"
-        : "Dark mode";
+        dark ? "Light mode" : "Dark mode";
+
+    themeButton.setAttribute(
+        "aria-pressed",
+        String(dark)
+    );
 
 }
 
 themeButton.addEventListener("click", function() {
 
     root.dataset.theme =
-        root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme === "dark"
+        ? "light"
+        : "dark";
 
     try {
-        localStorage.setItem("theme", root.dataset.theme);
-    } catch (error) {}
+
+        localStorage.setItem(
+            "theme",
+            root.dataset.theme
+        );
+
+    } catch (error) {
+        // Theme still works without local storage.
+    }
 
     updateTheme();
 
@@ -1803,61 +2265,226 @@ themeButton.addEventListener("click", function() {
 updateTheme();
 
 
-// Scroll progress
+// Navigation and scroll progress
+
+const navLinks = Array.from(
+    document.querySelectorAll("nav a")
+);
+
+const navSections = navLinks.map(link =>
+    document.querySelector(link.getAttribute("href"))
+);
 
 function updateProgress() {
 
     const totalHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
+        document.documentElement.scrollHeight -
+        window.innerHeight;
 
     const progress =
         totalHeight > 0
-        ? (window.scrollY / totalHeight) * 100
+        ? Math.min(100, Math.max(
+            0,
+            window.scrollY / totalHeight * 100
+        ))
         : 0;
 
     document.getElementById("progress").style.width =
         progress + "%";
 
+    let activeIndex = 0;
+
+    navSections.forEach((section, index) => {
+
+        if (
+            section &&
+            section.getBoundingClientRect().top <= 120
+        ) {
+            activeIndex = index;
+        }
+
+    });
+
+    if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 5
+    ) {
+        activeIndex = navLinks.length - 1;
+    }
+
+    navLinks.forEach((link, index) => {
+
+        link.classList.toggle(
+            "active",
+            activeIndex === index
+        );
+
+    });
+
 }
 
-window.addEventListener("scroll", updateProgress);
+window.addEventListener(
+    "scroll",
+    updateProgress,
+    { passive: true }
+);
+
 window.addEventListener("resize", updateProgress);
 
 updateProgress();
 
 
-// Sample games from our updated CSV
+// Sample games from our updated dataset
 
 const originalGames = [
 
-    { name: "Wii Sports", sales: 82.74 },
+    {
+        name: "Wii Sports",
+        sales: 82.74
+    },
 
-    { name: "Animal Crossing: New Horizons", sales: 50.29 },
+    {
+        name: "Animal Crossing: New Horizons",
+        sales: 50.29
+    },
 
-    { name: "Super Mario Bros.", sales: 40.24 },
+    {
+        name: "Super Mario Bros.",
+        sales: 40.24
+    },
 
-    { name: "Cyberpunk 2077", sales: 40.00 },
+    {
+        name: "Cyberpunk 2077",
+        sales: 40.00
+    },
 
-    { name: "Hogwarts Legacy", sales: 40.00 },
+    {
+        name: "Hogwarts Legacy",
+        sales: 40.00
+    },
 
-    { name: "Mario Kart Wii", sales: 35.82 },
+    {
+        name: "Mario Kart Wii",
+        sales: 35.82
+    },
 
-    { name: "Pokemon Red/Pokemon Blue", sales: 31.37 },
+    {
+        name: "Pokemon Red/Pokemon Blue",
+        sales: 31.37
+    },
 
-    { name: "Tetris", sales: 30.26 },
+    {
+        name: "Tetris",
+        sales: 30.26
+    },
 
-    { name: "New Super Mario Bros.", sales: 30.01 }
+    {
+        name: "New Super Mario Bros.",
+        sales: 30.01
+    }
 
 ];
 
 let games = [];
 
 
-// Display games and their sales bars
+// Optional sound
+
+let soundEnabled = false;
+let audioContext = null;
+
+const soundButton =
+    document.getElementById("sound-demo");
+
+async function playSound() {
+
+    if (!soundEnabled) {
+        return;
+    }
+
+    try {
+
+        const Audio =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if (!Audio) {
+            return;
+        }
+
+        if (!audioContext) {
+            audioContext = new Audio();
+        }
+
+        await audioContext.resume();
+
+        if (!soundEnabled) {
+            return;
+        }
+
+        const oscillator =
+            audioContext.createOscillator();
+
+        const volume =
+            audioContext.createGain();
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.value = 660;
+
+        volume.gain.setValueAtTime(
+            0.06,
+            audioContext.currentTime
+        );
+
+        volume.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + 0.18
+        );
+
+        oscillator.connect(volume);
+
+        volume.connect(audioContext.destination);
+
+        oscillator.start();
+
+        oscillator.stop(
+            audioContext.currentTime + 0.20
+        );
+
+    } catch (error) {
+        // Sorting still works if audio is unavailable.
+    }
+
+}
+
+soundButton.addEventListener("click", function() {
+
+    soundEnabled = !soundEnabled;
+
+    soundButton.textContent =
+        soundEnabled
+        ? "Sound: on"
+        : "Sound: off";
+
+    soundButton.setAttribute(
+        "aria-pressed",
+        String(soundEnabled)
+    );
+
+    if (soundEnabled) {
+        playSound();
+    }
+
+});
+
+
+// Display the games
 
 function displayGames() {
 
-    const container = document.getElementById("demo-bars");
+    const container =
+        document.getElementById("demo-bars");
 
     container.replaceChildren();
 
@@ -1867,24 +2494,37 @@ function displayGames() {
 
     games.forEach(game => {
 
-        const item = document.createElement("div");
+        const item =
+            document.createElement("div");
+
         item.className = "demo-item";
 
-        const label = document.createElement("div");
+        const label =
+            document.createElement("div");
+
         label.className = "demo-label";
 
-        const name = document.createElement("span");
+        const name =
+            document.createElement("span");
+
         name.textContent = game.name;
 
-        const sales = document.createElement("strong");
-        sales.textContent = game.sales.toFixed(2) + "M";
+        const sales =
+            document.createElement("strong");
+
+        sales.textContent =
+            game.sales.toFixed(2) + "M";
 
         label.append(name, sales);
 
-        const track = document.createElement("div");
+        const track =
+            document.createElement("div");
+
         track.className = "demo-track";
 
-        const fill = document.createElement("div");
+        const fill =
+            document.createElement("div");
+
         fill.className = "demo-fill";
 
         fill.style.width =
@@ -1905,18 +2545,23 @@ function displayGames() {
 
 function shuffleGames() {
 
-    games = originalGames.map(game => ({ ...game }));
+    games = originalGames.map(
+        game => ({ ...game })
+    );
 
     for (let i = games.length - 1; i > 0; i--) {
 
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(
+            Math.random() * (i + 1)
+        );
 
-        [games[i], games[j]] = [games[j], games[i]];
+        [games[i], games[j]] =
+            [games[j], games[i]];
 
     }
 
     document.getElementById("demo-status").textContent =
-        "Games shuffled. Choose a sorting algorithm.";
+        "Games shuffled. Choose an algorithm.";
 
     displayGames();
 
@@ -1930,16 +2575,20 @@ function insertionSort(array, ascending = false) {
     for (let i = 1; i < array.length; i++) {
 
         const key = array[i];
+
         let j = i - 1;
 
         while (
             j >= 0 &&
-            (ascending
+            (
+                ascending
                 ? array[j].sales > key.sales
-                : array[j].sales < key.sales)
+                : array[j].sales < key.sales
+            )
         ) {
 
             array[j + 1] = array[j];
+
             j--;
 
         }
@@ -1960,6 +2609,7 @@ function heapify(array, size, rootIndex) {
         let smallest = rootIndex;
 
         const left = 2 * rootIndex + 1;
+
         const right = 2 * rootIndex + 2;
 
         if (
@@ -1993,12 +2643,15 @@ function heapify(array, size, rootIndex) {
 
 }
 
-
 function heapSort(array) {
 
     const n = array.length;
 
-    for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
+    for (
+        let i = Math.floor(n / 2) - 1;
+        i >= 0;
+        i--
+    ) {
 
         heapify(array, n, i);
 
@@ -2006,7 +2659,8 @@ function heapSort(array) {
 
     for (let end = n - 1; end > 0; end--) {
 
-        [array[0], array[end]] = [array[end], array[0]];
+        [array[0], array[end]] =
+            [array[end], array[0]];
 
         heapify(array, end, 0);
 
@@ -2015,10 +2669,9 @@ function heapSort(array) {
 }
 
 
-// Standard and log-adaptive Bucket Sort
-// JavaScript adaptation of our Python implementation.
+// Standard Bucket Sort
 
-function bucketSort(array, logarithmic = false) {
+function bucketSort(array) {
 
     const n = array.length;
 
@@ -2026,16 +2679,13 @@ function bucketSort(array, logarithmic = false) {
         return array.slice();
     }
 
-    const keys = array.map(game => {
+    const values = array.map(
+        game => game.sales
+    );
 
-        return logarithmic
-            ? Math.log1p(game.sales)
-            : game.sales;
+    const minimum = Math.min(...values);
 
-    });
-
-    const minimum = Math.min(...keys);
-    const maximum = Math.max(...keys);
+    const maximum = Math.max(...values);
 
     const range = maximum - minimum;
 
@@ -2048,38 +2698,54 @@ function bucketSort(array, logarithmic = false) {
         () => []
     );
 
-    array.forEach((game, index) => {
+    for (const game of array) {
 
         const normalized =
-            (keys[index] - minimum) / (range + 1e-9);
+            (game.sales - minimum) /
+            (range + 1e-9);
 
-        const bucketIndex = Math.min(
+        const index = Math.min(
             Math.floor(n * normalized),
             n - 1
         );
 
-        buckets[bucketIndex].push(game);
+        buckets[index].push(game);
 
-    });
+    }
+
+    const result = [];
 
     for (const bucket of buckets) {
 
-        if (logarithmic) {
+        // Sort each bucket in ascending order.
+        insertionSort(bucket, true);
 
-            bucket.sort((a, b) => a.sales - b.sales);
+        result.push(...bucket);
 
-        } else {
+    }
 
-            insertionSort(bucket, true);
+    // Reverse to show highest sales first.
+
+    return result.reverse();
+
+}
+
+
+// Check the final sorting order
+
+function isSorted(array) {
+
+    for (let i = 1; i < array.length; i++) {
+
+        if (array[i - 1].sales < array[i].sales) {
+
+            return false;
 
         }
 
     }
 
-    // The original Python functions sort in ascending order.
-    // Reverse the result to show highest sales first.
-
-    return buckets.flat().reverse();
+    return true;
 
 }
 
@@ -2088,40 +2754,83 @@ function bucketSort(array, logarithmic = false) {
 
 function runSort(algorithm) {
 
-    let algorithmName = "";
+    let name;
 
     if (algorithm === "insertion") {
 
         insertionSort(games);
-        algorithmName = "Insertion Sort";
+
+        name = "Insertion Sort";
 
     } else if (algorithm === "heap") {
 
         heapSort(games);
-        algorithmName = "Heap Sort";
+
+        name = "Heap Sort";
 
     } else if (algorithm === "bucket") {
 
-        games = bucketSort(games, false);
-        algorithmName = "Standard Bucket Sort";
+        games = bucketSort(games);
 
-    } else if (algorithm === "log") {
+        name = "Bucket Sort";
 
-        games = bucketSort(games, true);
-        algorithmName = "Log-adaptive Bucket Sort";
+    } else {
+
+        return;
 
     }
 
-    document.getElementById("demo-status").textContent =
-        "Sorted with " + algorithmName +
-        " from highest to lowest global sales.";
-
     displayGames();
+
+    const status =
+        document.getElementById("demo-status");
+
+    if (isSorted(games)) {
+
+        status.textContent =
+            name +
+            " completed. Games are sorted from highest to lowest.";
+
+        playSound();
+
+    } else {
+
+        status.textContent =
+            "The sorting order could not be verified.";
+
+    }
 
 }
 
 
-// Start the demo with shuffled games
+// Sorting buttons
+
+document.getElementById("shuffle-demo")
+    .addEventListener("click", shuffleGames);
+
+document.getElementById("insertion-demo")
+    .addEventListener("click", function() {
+
+        runSort("insertion");
+
+    });
+
+document.getElementById("heap-demo")
+    .addEventListener("click", function() {
+
+        runSort("heap");
+
+    });
+
+document.getElementById("bucket-demo")
+    .addEventListener("click", function() {
+
+        runSort("bucket");
+
+    });
+
+
+// Initialize the demonstration
 
 shuffleGames();
 

@@ -12,15 +12,15 @@ Our goal is to sort the games from highest to lowest global sales and compare ho
 
 Project Links
 
-GitHub Pages Website: Add website URL here.
+GitHub Pages Website: https://thamyrx.github.io/CPS3440-Project/
 
-GitHub Repository: Add repository URL here.
+GitHub Repository: https://github.com/Thamyrx/CPS3440-Project
 
-Technical Paper: View Paper Draft
+Technical Paper: https://docs.google.com/document/d/1k1unTnc7_C8-izOH7smAMdnRL6yeVNHqb5vJjyCIwc0/edit?tab=t.0
 
-Presentation: Add presentation link here.
+Presentation: https://kean0-my.sharepoint.com/:p:/g/personal/sanchezales_kean_edu/IQDkn4p2b89pRZNX-5xj58FeATGMIIOFww7TJ8L9PxTMYlQ?e=a0Utbu
 
-The Problem
+The Problem:
 
 Our dataset contains more than 16,000 video game records. We want to organize them by global sales, starting with the highest sales.
 

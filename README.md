@@ -1,281 +1,242 @@
-Video Game Sales — Sorting Algorithm Comparison
 
-CPS 3440 | Analysis of Algorithms | Fall 2026
+# Video Game Sales — Sorting Algorithm Comparison
 
-About Our Project
+**CPS 3440 | Analysis of Algorithms | Fall 2026**
 
-For this project, we use a video game sales dataset to compare three sorting algorithms: Insertion Sort, Heap Sort, and Bucket Sort.
+## About Our Project
 
-Our goal is to sort the games from highest to lowest global sales and compare how fast each algorithm works with different numbers of records.
+For this project, we compare three sorting algorithms: Insertion Sort, Heap Sort, and Bucket Sort.
 
+We use a video game sales dataset with 16,640 records. Our goal is to sort the games from highest to lowest global sales and see how each algorithm performs when we increase the number of games.
 
+## Project Links
 
-Project Links
+- **Website:** https://thamyrx.github.io/CPS3440-Project/
+- **GitHub Repository:** https://github.com/Thamyrx/CPS3440-Project
+- **Technical Paper:** [Google Docs](https://docs.google.com/document/d/1k1unTnc7_C8-izOH7smAMdnRL6yeVNHqb5vJjyCIwc0/edit?tab=t.0)
+- **Presentation:** [PowerPoint](https://kean0-my.sharepoint.com/:p:/g/personal/sanchezales_kean_edu/IQDkn4p2b89pRZNX-5xj58FeATGMIIOFww7TJ8L9PxTMYlQ?e=a0Utbu)
 
-GitHub Pages Website: https://thamyrx.github.io/CPS3440-Project/
+## Project Website
 
-GitHub Repository: https://github.com/Thamyrx/CPS3440-Project
+![Project Website](figures/website_preview.png)
 
-Technical Paper: https://docs.google.com/document/d/1k1unTnc7_C8-izOH7smAMdnRL6yeVNHqb5vJjyCIwc0/edit?tab=t.0
+Our website shows the sorting algorithms, time complexity, benchmark results, graphs, and a sorting demo.
 
-Presentation: https://kean0-my.sharepoint.com/:p:/g/personal/sanchezales_kean_edu/IQDkn4p2b89pRZNX-5xj58FeATGMIIOFww7TJ8L9PxTMYlQ?e=a0Utbu
+## The Problem
 
-The Problem
+We wanted to find out which sorting algorithm performs better when working with a large number of video games.
 
-Our dataset was already sorted by rank, so we decided to shuffle the games before testing the algorithms.
+Our dataset was already organized by rank, so we shuffled the records before running the tests.
 
-We wanted to see how much time each algorithm takes to sort the same type of data. We also tested different input sizes to understand how their performance changes.
+We tested different input sizes to compare the execution time and the number of comparisons made by each algorithm.
 
-Dataset
+## Dataset
 
-We used the Video Game Sales dataset from Kaggle, originally published by Gregory Smith.
+We used the Video Game Sales dataset by Gregory Smith from Kaggle.
 
 Our group added 40 more games to the original dataset, giving us a total of 16,640 records.
 
-Dataset: Video Game Sales
+- **Dataset:** Video Game Sales
+- **Source:** https://www.kaggle.com/datasets/gregorut/videogamesales
+- **Total Records:** 16,640
+- **File:** `data/vgsalesUpdated.csv`
+- **Sorting Column:** `Global_Sales`
+- **Sorting Order:** Highest to lowest sales
 
-Source: Kaggle
+Global sales are measured in millions of copies sold.
 
-Total records: 16,640
+## Sorting Algorithms
 
-File: data/vgsalesUpdated.csv
+### 1. Insertion Sort (Java)
 
-Sorting column: Global_Sales
+Insertion Sort compares each game with the previous games and moves it into the correct position.
 
-The global sales values represent millions of copies sold.
+This algorithm is simple, but it becomes slower when we increase the number of records.
 
-Sorting Algorithms
+**Source Code:** [vgsalesMainTester.java](src/vgsalesMainTester.java)
 
-1. Insertion Sort (Java)
+### 2. Heap Sort (Java)
 
-Insertion Sort compares each game with the previous games and moves it into the correct position based on global sales.
+Heap Sort uses a Min Heap to organize the records. It moves the smallest sales value to the end and repeats until all the games are sorted.
 
-It is simple to understand, but it can become slower when we have more records.
+We expected Heap Sort to work better with larger datasets because of its time complexity.
 
-Java file: src/vgsalesMainTester.java
+**Source Code:** [HeapSortGames.java](src/HeapSortGames.java)
 
-2. Heap Sort (Java)
-
-Heap Sort uses a Min Heap to organize the games. It moves the smallest sales value to the end and repeats this process until the array is sorted.
-
-We expected Heap Sort to work better with larger datasets because it has a better time complexity than Insertion Sort.
-
-Java file: src/HeapSortGames.java
-
-3. Bucket Sort (Python)
+### 3. Bucket Sort (Python)
 
 Bucket Sort is our third algorithm, written in Python.
 
-It organizes values into buckets before sorting them. Its exact implementation and results will be included after reviewing the Python code.
+It places values into different buckets before sorting them. We will add the full implementation details when the Python code is confirmed.
 
-Time Complexity
+## Time Complexity
 
-Algorithm
+| Algorithm | Best Case | Average Case | Worst Case | Extra Space |
+|---|---|---|---|---|
+| Insertion Sort | O(n) | O(n²) | O(n²) | O(1) |
+| Heap Sort | O(n log n) | O(n log n) | O(n log n) | O(1) |
+| Bucket Sort | To confirm | To confirm | To confirm | To confirm |
 
-Best Case
+Insertion Sort works better when the dataset is small or almost sorted.
 
-Average Case
+Heap Sort has better performance for larger datasets because its average and worst-case time complexity is O(n log n).
 
-Worst Case
+Our Heap Sort uses an iterative heapify method, so the sorting process only needs O(1) extra space. For special inputs, such as when all sales values are equal, our implementation can finish in O(n) time.
 
-Extra Space
+Bucket Sort's complexity will depend on its Python implementation.
 
-Insertion Sort
+## Benchmark Results
 
-O(n)
+We tested Insertion Sort and Heap Sort using four input sizes:
 
-O(n²)
+- 100 records
+- 1,000 records
+- 10,000 records
+- 16,640 records
 
-O(n²)
+Each test was repeated five times to calculate the average results.
 
-O(1)
+The following numbers are from our local Java verification tests.
 
-Heap Sort
+### Average Runtime (Milliseconds)
 
-O(n log n)
+| Algorithm | 100 | 1,000 | 10,000 | 16,640 |
+|---|---:|---:|---:|---:|
+| Insertion Sort | 0.203 | 2.256 | 50.586 | 160.746 |
+| Heap Sort | 0.018 | 0.106 | 1.373 | 2.545 |
+| Bucket Sort | — | — | — | — |
 
-O(n log n)
+### Runtime Comparison Graph
 
-O(n log n)
+![Runtime Comparison](figures/runtime_comparison.png)
 
-O(1)
+### Average Comparisons
 
-Bucket Sort
+| Algorithm | 100 | 1,000 | 10,000 | 16,640 |
+|---|---:|---:|---:|---:|
+| Insertion Sort | 2,559.4 | 247,724.6 | 24,499,426.6 | 67,981,725.6 |
+| Heap Sort | 1,030 | 16,822.2 | 235,264.8 | 414,743.6 |
+| Bucket Sort | — | — | — | — |
 
-To be confirmed
+### Comparisons Graph
 
-To be confirmed
+![Comparisons Graph](figures/comparisons_comparison.png)
 
-To be confirmed
-
-To be confirmed
-
-Insertion Sort is useful when the dataset is small or almost sorted. Heap Sort has better performance for larger datasets in our tests.
-
-Our Heap Sort uses an iterative heapify method, so it only needs O(1) extra space. For special inputs where every sales value is equal, this implementation can finish in O(n) time.
-
-Bucket Sort's complexity depends on how the buckets are created and sorted.
-
-Benchmark Results
-
-We tested the Java algorithms using four input sizes: 100, 1,000, 10,000, and 16,640 records.
-
-The preliminary Java verification results below are averages from five runs for each size.
-
-Average Runtime (Milliseconds)
-
-Algorithm
-
-100
-
-1,000
-
-10,000
-
-16,640
-
-Insertion Sort
-
-0.203
-
-2.256
-
-50.586
-
-160.746
-
-Heap Sort
-
-0.018
-
-0.106
-
-1.373
-
-2.545
-
-Bucket Sort
-
-—
-
-—
-
-—
-
-—
-
-Results
+### Results Summary
 
 Before testing, we expected Heap Sort to be faster than Insertion Sort, especially with more games.
 
-After testing, Heap Sort performed better as we increased the input size. The biggest difference was when we used the full dataset of 16,640 records.
+After testing the full dataset, Heap Sort took around 2.5 ms, while Insertion Sort took around 160.7 ms.
 
-We also measured comparisons and swaps or shifts to understand how much work each algorithm does.
+The results were what we expected, but the difference became much bigger when we increased the number of records.
 
-The full benchmark results can be found in the results/ folder. Bucket Sort results will be added after testing.
+These results helped us understand why choosing the right algorithm is important.
 
-Note: These are preliminary Java verification results. Our group's paper draft contains measurements from a different run. We will use one confirmed set of results for the final submission.
+The results above are from our local Java tests. Our group's technical paper has measurements from another run, so we still need to confirm one final set of results.
 
-Graphs and Visualizations
+Bucket Sort results will be added after testing the Python code.
 
-We created graphs to compare how the algorithms perform with different input sizes.
+## Technologies Used
 
-The graphs are available in the figures/ folder. We will update the final comparison when Bucket Sort results are available.
+| Technology | Purpose |
+|---|---|
+| Java | Insertion Sort and Heap Sort |
+| Python | Bucket Sort |
+| Visual Studio Code | Programming and testing |
+| HTML, CSS, JavaScript | Project website |
+| GitHub | Repository and source code |
+| GitHub Pages | Website hosting |
+| PowerShell | Java benchmark script |
 
-Technologies Used
+## Installation
 
-Technology
+To run this project, you need:
 
-Purpose
+- Java JDK 17 or newer
+- Python 3
+- Visual Studio Code or another code editor
 
-Java
+Download the repository from GitHub or clone it using:
 
-Insertion Sort and Heap Sort
+```powershell
+git clone https://github.com/Thamyrx/CPS3440-Project.git
+cd CPS3440-Project
+```
 
-Python
+Make sure Java is installed:
 
-Bucket Sort
+```powershell
+java -version
+javac -version
+```
 
-Visual Studio Code
+The dataset should be located in:
 
-Programming and testing
+`data/vgsalesUpdated.csv`
 
-HTML, CSS, JavaScript
+## How to Run the Programs
 
-Project website
+Open the project folder in Visual Studio Code.
 
-GitHub
+All commands should be entered in the terminal from the main repository folder.
 
-Source code and repository
+### Step 1: Compile the Java Files
 
-GitHub Pages
-
-Website hosting
-
-PowerShell
-
-Running Java benchmark scripts
-
-How to Run the Programs
-
-Our project uses Java for Insertion Sort and Heap Sort, and Python for Bucket Sort.
-
-Requirements
-
-Java JDK 17 or newer
-
-Python 3
-
-Visual Studio Code or another Java/Python editor
-
-Step 1: Download the Project
-
-Download the repository from GitHub and open the main project folder in Visual Studio Code.
-
-The CSV dataset should be located in data/vgsalesUpdated.csv.
-
-Step 2: Compile the Java Files
-
-Open the terminal in the main project folder and enter these commands in PowerShell:
-
+```powershell
 New-Item -ItemType Directory -Force -Path out | Out-Null
 
-javac -encoding UTF-8 -d out src/DatabaseController.java src/VideoGameSales.java src/vgsalesMainTester.java src/HeapSortGames.java
+javac -encoding UTF-8 -d out src/DatabaseController.java src/VideoGameSales.java src/vgsalesMainTester.java src/HeapSortGames.java tests/SortingTests.java
+```
 
-Step 3: Run Insertion Sort
+### Step 2: Run Insertion Sort
 
+```powershell
 java -cp out vgsalesMainTester
+```
 
-Step 4: Run Heap Sort
+### Step 3: Run Heap Sort
 
+```powershell
 java -cp out HeapSortGames
+```
 
-Both programs read the dataset and sort the games from highest to lowest global sales.
+Both Java programs use the video game sales dataset.
 
-Step 5: Run Java Tests
+They display the sorting results, execution time, and other measurements.
 
-If you are using the repository's SortingTests.java file, compile and run it with:
+### Step 4: Run Bucket Sort
 
-javac -encoding UTF-8 -cp out -d out tests/SortingTests.java
+Bucket Sort uses Python. We will add its exact command after uploading the final Python file.
 
+## Testing
+
+We created Java tests to check if the algorithms sort the games correctly.
+
+The tests include:
+
+- Descending sales order
+- Games with equal sales values
+- Empty arrays
+- Arrays with one record
+- CSV data loading
+
+To run the Java tests:
+
+```powershell
 java -cp out SortingTests
+```
 
-Step 6: Run Java Benchmarks
+To run the Java benchmark script:
 
-On Windows PowerShell:
-
+```powershell
 .\benchmarks\run_benchmarks.ps1
+```
 
-The script runs the Java tests and benchmarks and saves the results.
+The benchmark output is saved in the `results/` folder.
 
-Step 7: Run Bucket Sort
+## Repository Structure
 
-Bucket Sort is written in Python. Its exact command and any required libraries will be added after the Python file is available.
-
-Note: Run these commands from the main repository folder. The Java programs must use the path data/vgsalesUpdated.csv.
-
-Repository Structure
-
+```text
 CPS3440-Project/
 |
 |-- README.md
@@ -294,30 +255,52 @@ CPS3440-Project/
 |   |-- vgsalesUpdated.csv
 |
 |-- tests/
+|   |-- SortingTests.java
+|
 |-- benchmarks/
+|   |-- run_benchmarks.ps1
+|
 |-- results/
+|   |-- Benchmark results and logs
+|
 |-- figures/
+|   |-- website_preview.png
+|   |-- runtime_comparison.png
+|   |-- comparisons_comparison.png
+|
 |-- docs/
+|   |-- Technical paper
+|
 |-- presentation/
+|   |-- Final presentation
+```
 
-The Python Bucket Sort file will also be placed in the src/ folder after it is available.
+The Python Bucket Sort file will be added to the `src/` folder when available.
 
-Team Members
+## Team Members and Contributions
 
-Alessandro Sanchez
+| Team Member | Contributions |
+|---|---|
+| Alessandro Sanchez | GitHub repository, website development, and Heap Sort work |
+| Andy Espinosa | Benchmarking, technical paper, and presentation draft |
+| Makayla Hall | Bucket Sort implementation in Python |
+| Gianni Rivera | Contribution details to be confirmed |
 
-Andy Espinosa
+For more information, see [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-Makayla Hall
+## Technical Paper and Presentation
 
-Gianni Rivera
+Our technical paper explains the algorithms, time complexity, benchmark methods, and results.
 
-You can find our individual work in CONTRIBUTIONS.md.
+**Technical Paper:** [View on Google Docs](https://docs.google.com/document/d/1k1unTnc7_C8-izOH7smAMdnRL6yeVNHqb5vJjyCIwc0/edit?tab=t.0)
 
-Future Improvements
+**Final Presentation:** [View PowerPoint](https://kean0-my.sharepoint.com/:p:/g/personal/sanchezales_kean_edu/IQDkn4p2b89pRZNX-5xj58FeATGMIIOFww7TJ8L9PxTMYlQ?e=a0Utbu)
 
-In the future, we would like to add more sorting options to the website, such as sorting by genre or release year.
+## Future Improvements
 
-We also want to test the algorithms with larger datasets to see how much their performance changes.
+In the future, we would like to add more sorting options, such as sorting games by genre or release year.
 
-This project helped us understand why choosing the right sorting algorithm is important when working with real data.
+We also want to test the algorithms using larger datasets and improve the website with more features.
+
+This project helped us understand how different sorting algorithms work and why their performance matters when working with real data.
+

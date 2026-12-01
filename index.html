@@ -1,11 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CPS 3440 project comparing sorting algorithms using video game sales data.">
-  <title>Video Game Sales | CPS 3440</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="CPS 3440 video game sales project comparing Insertion Sort, Heap Sort, and Bucket Sort, with Java benchmark graphs." name="description"/>
+<title>Video Game Sales | CPS 3440</title>
+
+<style>
     /* Our original navy / teal website colors, with a cleaner layout. */
     :root {
       color-scheme: light;
@@ -233,130 +235,138 @@
       .two-columns { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto!important; transition: none!important; } }
-  </style>
+
+    /* Results figures included in the repository figures/ folder. */
+    .results-figures{display:grid;grid-template-columns:1fr;gap:18px;margin-top:19px;}
+    .graph-image{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:9px;margin-top:10px;background:white;}
+    .results-figures figcaption{font-size:12px;color:var(--muted);margin-top:9px;}
+    .bucket-card{padding:20px 22px;}
+</style>
 </head>
+
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#home" aria-label="Go to the top of the page">
-        <span class="brand-mark">VG</span>
-        <span class="brand-label">Video Game Sales <small>CPS 3440 PROJECT</small></span>
-      </a>
-      <nav aria-label="Project sections">
-        <a href="#problem">Problem</a>
-        <a href="#dataset">Dataset</a>
-        <a href="#solution">Solution</a>
-        <a href="#algorithms">Algorithms</a>
-        <a href="#complexity">Complexity</a>
-        <a href="#results">Results</a>
-        <a href="#demo">Demo</a>
-        <a href="#technologies">Tools</a>
-        <a href="#team">Team</a>
-        <a href="#resources">Resources</a>
-      </nav>
-      <button type="button" id="theme" class="theme-button" aria-label="Change color theme" aria-pressed="false">Dark mode</button>
-    </div>
-    <div id="progress" aria-hidden="true"></div>
-  </div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="topbar">
+<div class="container topbar-inner">
+<a aria-label="Go to the top of the page" class="brand" href="#home">
+<span class="brand-mark">VG</span>
+<span class="brand-label">Video Game Sales <small>CPS 3440 PROJECT</small></span>
+</a>
+<nav aria-label="Project sections">
+<a href="#problem">Problem</a>
+<a href="#dataset">Dataset</a>
+<a href="#solution">Solution</a>
+<a href="#algorithms">Algorithms</a>
+<a href="#complexity">Complexity</a>
+<a href="#results">Results</a>
+<a href="#demo">Demo</a>
+<a href="#technologies">Tools</a>
+<a href="#team">Team</a>
+<a href="#resources">Resources</a>
+</nav>
+<button aria-label="Change color theme" aria-pressed="false" class="theme-button" id="theme" type="button">Dark mode</button>
+</div>
+<div aria-hidden="true" id="progress"></div>
+</div>
 
-  <div class="container">
-    <header id="home" class="hero">
-      <div class="hero-inner">
-        <div>
-          <div class="eyebrow light">CPS 3440 · Algorithm Engineering Portfolio</div>
-          <h1>Sorting video games by global sales.</h1>
-          <p class="hero-lead">We use real video game sales data to compare sorting algorithms written in Java.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#algorithms">View algorithms</a>
-            <a class="btn secondary" href="#demo">Try sorting demo</a>
-          </div>
-        </div>
-        <div class="hero-chart" role="img" aria-label="Top five games in our supplied CSV by global sales, shown in millions">
-          <div class="chart-heading"><strong>Highest global sales</strong><span>FROM OUR CSV</span></div>
-            <div class="rank-row">
-              <span class="rank-name"><b>01</b> Wii Sports</span>
-              <span class="rank-graph"><span style="width:100.00%"></span></span>
-              <strong>82.74M</strong>
-            </div>
-            <div class="rank-row">
-              <span class="rank-name"><b>02</b> Animal Crossing: New Horizons</span>
-              <span class="rank-graph"><span style="width:60.78%"></span></span>
-              <strong>50.29M</strong>
-            </div>
-            <div class="rank-row">
-              <span class="rank-name"><b>03</b> Super Mario Bros.</span>
-              <span class="rank-graph"><span style="width:48.63%"></span></span>
-              <strong>40.24M</strong>
-            </div>
-            <div class="rank-row">
-              <span class="rank-name"><b>04</b> Cyberpunk 2077</span>
-              <span class="rank-graph"><span style="width:48.34%"></span></span>
-              <strong>40.00M</strong>
-            </div>
-            <div class="rank-row">
-              <span class="rank-name"><b>05</b> Hogwarts Legacy</span>
-              <span class="rank-graph"><span style="width:48.34%"></span></span>
-              <strong>40.00M</strong>
-            </div>
-          <div class="chart-foot">Global_Sales values · Millions of copies</div>
-        </div>
-      </div>
-    </header>
+<div class="container">
+<header class="hero" id="home">
+<div class="hero-inner">
+<div>
+<div class="eyebrow light">CPS 3440 · Algorithm Engineering Portfolio</div>
+<h1>Sorting video games by global sales.</h1>
+<p class="hero-lead">We compare sorting algorithms using video game sales data. Two are written in Java, and Bucket Sort is written in Python.</p>
+<div class="hero-actions">
+<a class="btn" href="#algorithms">View algorithms</a>
+<a class="btn secondary" href="#demo">Try sorting demo</a>
+</div>
+</div>
+<div aria-label="Top five games in our supplied CSV by global sales, shown in millions" class="hero-chart" role="img">
+<div class="chart-heading"><strong>Highest global sales</strong><span>FROM OUR CSV</span></div>
+<div class="rank-row">
+<span class="rank-name"><b>01</b> Wii Sports</span>
+<span class="rank-graph"><span style="width:100.00%"></span></span>
+<strong>82.74M</strong>
+</div>
+<div class="rank-row">
+<span class="rank-name"><b>02</b> Animal Crossing: New Horizons</span>
+<span class="rank-graph"><span style="width:60.78%"></span></span>
+<strong>50.29M</strong>
+</div>
+<div class="rank-row">
+<span class="rank-name"><b>03</b> Super Mario Bros.</span>
+<span class="rank-graph"><span style="width:48.63%"></span></span>
+<strong>40.24M</strong>
+</div>
+<div class="rank-row">
+<span class="rank-name"><b>04</b> Cyberpunk 2077</span>
+<span class="rank-graph"><span style="width:48.34%"></span></span>
+<strong>40.00M</strong>
+</div>
+<div class="rank-row">
+<span class="rank-name"><b>05</b> Hogwarts Legacy</span>
+<span class="rank-graph"><span style="width:48.34%"></span></span>
+<strong>40.00M</strong>
+</div>
+<div class="chart-foot">Global_Sales values · Millions of copies</div>
+</div>
+</div>
+</header>
 
-    <main id="main-content">
-      <div class="stats" aria-label="Project summary">
-        <div class="stat"><strong>16,640</strong><span>Game records</span></div>
-        <div class="stat"><strong>11</strong><span>Data columns</span></div>
-        <div class="stat"><strong>2</strong><span>Algorithms shared</span></div>
-      </div>
+<main id="main-content">
+<div aria-label="Project summary" class="stats">
+<div class="stat"><strong>16,640</strong><span>Game records</span></div>
+<div class="stat"><strong>11</strong><span>Data columns</span></div>
+<div class="stat"><strong>3</strong><span>Sorting methods</span></div>
+</div>
 
-      <section id="problem" class="section">
-        <div class="section-head"><h2>The Problem</h2><span class="section-kicker">Why we chose this</span></div>
-        <p>Our file has 16,640 video games. We want to put them in order from highest to lowest global sales. We also want to see which sorting algorithm works better when we add more games.</p>
-      </section>
+<section class="section" id="problem">
+<div class="section-head"><h2>The Problem</h2><span class="section-kicker">Why we chose this</span></div>
+<p>Our file has 16,640 video games. We want to put them in order from highest to lowest global sales. We also want to see which sorting algorithm works better when we add more games.</p>
+</section>
 
-      <section id="dataset" class="section">
-        <div class="section-head"><h2>Dataset</h2><span class="section-kicker">vgsalesUpdated.csv</span></div>
-        <div class="data-grid">
-          <div>
-            <p>We use a CSV file with game names, platforms, years, genres, publishers, and sales from different regions. Our sorting uses the <strong>Global_Sales</strong> column.</p>
-            <div class="field-tags" aria-label="CSV fields"><span>Rank</span><span>Name</span><span>Platform</span><span>Year</span><span>Genre</span><span>Publisher</span><span>NA_Sales</span><span>EU_Sales</span><span>JP_Sales</span><span>Other_Sales</span><span>Global_Sales</span></div>
-            <p class="note" style="margin-top:17px">Some records need data cleaning. Our Heap Sort code handles a sales value written with a comma, like 50,29.</p>
-          </div>
-          <div class="detail-box">
-            <div class="data-line"><span>Records</span><strong>16,640</strong></div>
-            <div class="data-line"><span>Columns</span><strong>11</strong></div>
-            <div class="data-line"><span>Platforms</span><strong>34</strong></div>
-            <div class="data-line"><span>Genres</span><strong>15</strong></div>
-            <div class="data-line"><span>Sorting field</span><strong>Global_Sales</strong></div>
-            <div class="data-line"><span>Original source URL</span><strong>To be added</strong></div>
-          </div>
-        </div>
-      </section>
+<section class="section" id="dataset">
+<div class="section-head"><h2>Dataset</h2><span class="section-kicker">vgsalesUpdated.csv</span></div>
+<div class="data-grid">
+<div>
+<p>We use a CSV file with game names, platforms, years, genres, publishers, and sales from different regions. Our sorting uses the <strong>Global_Sales</strong> column.</p>
+<div aria-label="CSV fields" class="field-tags"><span>Rank</span><span>Name</span><span>Platform</span><span>Year</span><span>Genre</span><span>Publisher</span><span>NA_Sales</span><span>EU_Sales</span><span>JP_Sales</span><span>Other_Sales</span><span>Global_Sales</span></div>
+<p class="note" style="margin-top:17px">Some records need data cleaning. Our Heap Sort code handles a sales value written with a comma, like 50,29.</p>
+</div>
+<div class="detail-box">
+<div class="data-line"><span>Records</span><strong>16,640</strong></div>
+<div class="data-line"><span>Columns</span><strong>11</strong></div>
+<div class="data-line"><span>Platforms</span><strong>34</strong></div>
+<div class="data-line"><span>Genres</span><strong>15</strong></div>
+<div class="data-line"><span>Sorting field</span><strong>Global_Sales</strong></div>
+<div class="data-line"><span>Original source URL</span><strong>Kaggle · Gregory Smith</strong></div>
+<a href="https://www.kaggle.com/datasets/gregorut/videogamesales" rel="noopener noreferrer" target="_blank">Dataset on Kaggle</a></div>
+</div>
+</section>
 
-      <section id="solution" class="section">
-        <div class="section-head"><h2>Our Solution</h2><span class="section-kicker">What our programs do</span></div>
-        <div class="two-columns">
-          <div class="detail-box"><strong>01 · Read the file</strong><p>Load video game records from the CSV.</p></div>
-          <div class="detail-box"><strong>02 · Sort the games</strong><p>Use Java algorithms to sort by global sales.</p></div>
-          <div class="detail-box"><strong>03 · Test performance</strong><p>Measure time, comparisons, and swaps or shifts.</p></div>
-          <div class="detail-box"><strong>04 · Compare the results</strong><p>Check how performance changes with more games.</p></div>
-        </div>
-      </section>
+<section class="section" id="solution">
+<div class="section-head"><h2>Our Solution</h2><span class="section-kicker">What our programs do</span></div>
+<div class="two-columns">
+<div class="detail-box"><strong>01 · Read the file</strong><p>Load video game records from the CSV.</p></div>
+<div class="detail-box"><strong>02 · Sort the games</strong><p>Use Insertion Sort, Heap Sort, and Bucket Sort to rank games.</p></div>
+<div class="detail-box"><strong>03 · Test performance</strong><p>Measure time, comparisons, and swaps or shifts.</p></div>
+<div class="detail-box"><strong>04 · Compare the results</strong><p>Check how performance changes with more games.</p></div>
+</div>
+</section>
 
-      <section id="algorithms" class="section">
-        <div class="section-head"><h2>Algorithms</h2><span class="section-kicker">Two shared implementations</span></div>
-        <div class="io-strip"><span><strong>Input:</strong> video game records</span><span><strong>Sort field:</strong> Global_Sales</span><span><strong>Output:</strong> highest to lowest</span></div>
-        <div class="algo-grid">
-          <article class="algo-card">
-            <div class="algo-num">01 / BASELINE</div>
-            <h3>Insertion Sort</h3>
-            <p>It moves each game into the correct position, one at a time.</p>
-            <div class="algo-meta"><span class="pill">Average: O(n²)</span><span class="pill">Extra space: O(1)</span></div>
-            <details>
-              <summary>Pseudocode · Open / close</summary>
-              <pre><code>INSERTION_SORT(games)
+<section class="section" id="algorithms">
+<div class="section-head"><h2>Algorithms</h2><span class="section-kicker">Three algorithms selected</span></div>
+<div class="io-strip"><span><strong>Input:</strong> video game records</span><span><strong>Sort field:</strong> Global_Sales</span><span><strong>Output:</strong> highest to lowest</span></div>
+<div class="algo-grid">
+
+<article class="algo-card">
+<div class="algo-num">01 / BASELINE</div>
+<h3>Insertion Sort</h3>
+<p>It moves each game into the correct position, one at a time.</p>
+<div class="algo-meta"><span class="pill">Average: O(n²)</span><span class="pill">Extra space: O(1)</span></div>
+<details>
+<summary>Pseudocode · Open / close</summary>
+<pre><code>INSERTION_SORT(games)
   FOR i = 1 TO length(games) - 1
     key = games[i]
     j = i - 1
@@ -366,16 +376,17 @@
     END WHILE
     games[j + 1] = key
   END FOR</code></pre>
-            </details>
-          </article>
-          <article class="algo-card">
-            <div class="algo-num">02 / HEAP-BASED</div>
-            <h3>Heap Sort</h3>
-            <p>It builds a Min Heap and sorts the games from highest to lowest sales.</p>
-            <div class="algo-meta"><span class="pill">Time: O(n log n)</span><span class="pill">Extra space: O(1)</span></div>
-            <details>
-              <summary>Pseudocode · Open / close</summary>
-              <pre><code>HEAP_SORT(games)
+</details>
+</article>
+
+<article class="algo-card">
+<div class="algo-num">02 / HEAP-BASED</div>
+<h3>Heap Sort</h3>
+<p>It builds a Min Heap and sorts the games from highest to lowest sales.</p>
+<div class="algo-meta"><span class="pill">Time: O(n log n)</span><span class="pill">Extra space: O(1)</span></div>
+<details>
+<summary>Pseudocode · Open / close</summary>
+<pre><code>HEAP_SORT(games)
   comparisons = 0
   swaps = 0
   n = length(games)
@@ -416,216 +427,165 @@ SWAP(games, a, b)
   games[a] = games[b]
   games[b] = temp
   swaps = swaps + 1</code></pre>
-            </details>
-          </article>
-        </div>
+</details>
+</article>
 
-        <div class="tree-panel">
-          <div>
-            <h3>How the Min Heap looks</h3>
-            <p>Example using seven Global_Sales values from our CSV.</p>
-          </div>
-          <figure class="metric-figure" style="margin:0">
-<svg viewBox="0 0 700 320" role="img" aria-labelledby="heap-fig-title heap-fig-desc">
+<article class="algo-card bucket-card" style="grid-column:1/-1">
+<div class="algo-num">03 / PYTHON</div>
+<h3>Bucket Sort</h3>
+<p>Bucket Sort groups sales values into buckets before sorting them. The Python implementation is part of our project; its source and benchmark results still need to be added to the repository.</p>
+<div class="algo-meta"><span class="pill">Language: Python</span><span class="pill">Complexity: waiting for code review</span></div>
+</article>
+</div>
+
+<div class="tree-panel">
+<div>
+<h3>How the Min Heap looks</h3>
+<p>Example using seven Global_Sales values from our CSV.</p>
+</div>
+<figure class="metric-figure" style="margin:0">
+<svg aria-labelledby="heap-fig-title heap-fig-desc" role="img" viewBox="0 0 700 320">
 <title id="heap-fig-title">Example min-heap using global sales values</title>
 <desc id="heap-fig-desc">The smallest value 30.01 million is at the root, followed by 31.37 and 30.26 million in the second level.</desc>
-<line class="heap-link" x1="350" y1="56" x2="180" y2="148"/>
-<line class="heap-link" x1="350" y1="56" x2="520" y2="148"/>
-<line class="heap-link" x1="180" y1="148" x2="94" y2="255"/>
-<line class="heap-link" x1="180" y1="148" x2="265" y2="255"/>
-<line class="heap-link" x1="520" y1="148" x2="435" y2="255"/>
-<line class="heap-link" x1="520" y1="148" x2="606" y2="255"/>
-<circle class="heap-root" cx="350" cy="56" r="37"/>
+<line class="heap-link" x1="350" x2="180" y1="56" y2="148"></line>
+<line class="heap-link" x1="350" x2="520" y1="56" y2="148"></line>
+<line class="heap-link" x1="180" x2="94" y1="148" y2="255"></line>
+<line class="heap-link" x1="180" x2="265" y1="148" y2="255"></line>
+<line class="heap-link" x1="520" x2="435" y1="148" y2="255"></line>
+<line class="heap-link" x1="520" x2="606" y1="148" y2="255"></line>
+<circle class="heap-root" cx="350" cy="56" r="37"></circle>
 <text class="heap-value heap-root-text" x="350" y="57">30.01</text>
-<circle class="heap-node" cx="180" cy="148" r="37"/>
-<text class="heap-value " x="180" y="149">31.37</text>
-<circle class="heap-node" cx="520" cy="148" r="37"/>
-<text class="heap-value " x="520" y="149">30.26</text>
-<circle class="heap-node" cx="94" cy="255" r="37"/>
-<text class="heap-value " x="94" y="256">35.82</text>
-<circle class="heap-node" cx="265" cy="255" r="37"/>
-<text class="heap-value " x="265" y="256">50.29</text>
-<circle class="heap-node" cx="435" cy="255" r="37"/>
-<text class="heap-value " x="435" y="256">82.74</text>
-<circle class="heap-node" cx="606" cy="255" r="37"/>
-<text class="heap-value " x="606" y="256">40.24</text>
-<text x="350" y="310" class="heap-desc">Global sales in millions</text>
+<circle class="heap-node" cx="180" cy="148" r="37"></circle>
+<text class="heap-value" x="180" y="149">31.37</text>
+<circle class="heap-node" cx="520" cy="148" r="37"></circle>
+<text class="heap-value" x="520" y="149">30.26</text>
+<circle class="heap-node" cx="94" cy="255" r="37"></circle>
+<text class="heap-value" x="94" y="256">35.82</text>
+<circle class="heap-node" cx="265" cy="255" r="37"></circle>
+<text class="heap-value" x="265" y="256">50.29</text>
+<circle class="heap-node" cx="435" cy="255" r="37"></circle>
+<text class="heap-value" x="435" y="256">82.74</text>
+<circle class="heap-node" cx="606" cy="255" r="37"></circle>
+<text class="heap-value" x="606" y="256">40.24</text>
+<text class="heap-desc" x="350" y="310">Global sales in millions</text>
 </svg>
-          </figure>
-        </div>
-        <div class="pending"><strong>Third algorithm:</strong> Not shared yet. We will add it when the Java code is ready.</div>
-      </section>
+</figure>
+</div>
 
-      <section id="complexity" class="section">
-        <div class="section-head"><h2>Complexity</h2><span class="section-kicker">Time and memory</span></div>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Algorithm</th><th>Best time</th><th>Average time</th><th>Worst time</th><th>Extra space</th></tr></thead>
-            <tbody>
-              <tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
-              <tr><td>Heap Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note" style="margin-top:13px">Heap Sort uses iterative heapify in our Java code. These space values are for the sorting step only.</p>
-      </section>
+</section>
 
-      <section id="results" class="section">
-        <div class="section-head"><h2>Results</h2><span class="section-kicker">Heap Sort · Preliminary Java run</span></div>
-        <p>We tested Heap Sort with 100, 1,000, and 10,000 games. The program uses 3 warm-up runs and 5 timed trials for each size.</p>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Games</th><th>Average time (ms)</th><th>Avg. comparisons</th><th>Avg. swaps</th></tr></thead>
-            <tbody>
-              <tr><td>100</td><td>0.009951</td><td>1,030.0</td><td>581.2</td></tr>
-              <tr><td>1,000</td><td>0.103794</td><td>16,822.2</td><td>9,045.8</td></tr>
-              <tr><td>10,000</td><td>1.331744</td><td>235,264.8</td><td>124,073.2</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="graph-pair">
-          <article class="graph-card">
-            <h3 class="mini-heading">Average runtime</h3>
-            <p class="graph-subtitle">Heap Sort · Java · milliseconds</p>
-            <figure class="metric-figure">
-<svg viewBox="0 0 740 345" role="img" aria-labelledby="runtime-title runtime-desc">
-<title id="runtime-title">Heap Sort average runtime</title>
-<desc id="runtime-desc">Input sizes 100, 1000, and 10000 games. Average time in milliseconds.</desc>
-<text x="90" y="25" class="plot-text">Time (ms)</text>
-<line x1="90" y1="272.0" x2="680" y2="272.0" class="grid-line"/>
-<text x="76" y="277.0" class="plot-text" text-anchor="end">0.0</text>
-<line x1="90" y1="198.7" x2="680" y2="198.7" class="grid-line"/>
-<text x="76" y="203.7" class="plot-text" text-anchor="end">0.5</text>
-<line x1="90" y1="125.3" x2="680" y2="125.3" class="grid-line"/>
-<text x="76" y="130.3" class="plot-text" text-anchor="end">1.0</text>
-<line x1="90" y1="52.0" x2="680" y2="52.0" class="grid-line"/>
-<text x="76" y="57.0" class="plot-text" text-anchor="end">1.5</text>
-<line x1="90" y1="52" x2="90" y2="272" class="axis"/>
-<line x1="90" y1="272" x2="680" y2="272" class="axis"/>
-<line x1="118.0" y1="272" x2="118.0" y2="277" class="axis"/>
-<text x="118.0" y="300" class="plot-text" text-anchor="middle">100</text>
-<line x1="385.0" y1="272" x2="385.0" y2="277" class="axis"/>
-<text x="385.0" y="300" class="plot-text" text-anchor="middle">1,000</text>
-<line x1="656.0" y1="272" x2="656.0" y2="277" class="axis"/>
-<text x="656.0" y="300" class="plot-text" text-anchor="middle">10,000</text>
-<text x="386" y="339" class="plot-text" text-anchor="middle">Input size (log scale)</text>
-<polyline points="118.0,270.5 385.0,256.8 656.0,76.7" class="line-runtime"/>
-<circle cx="118.0" cy="270.5" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>0.009951 ms</title></circle>
-<circle cx="385.0" cy="256.8" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>0.103794 ms</title></circle>
-<circle cx="656.0" cy="76.7" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>1.331744 ms</title></circle>
-<text x="118.0" y="255.5" class="point-label" text-anchor="middle">0.010 ms</text>
-<text x="385.0" y="241.8" class="point-label" text-anchor="middle">0.104 ms</text>
-<text x="656.0" y="99.7" class="point-label" text-anchor="middle">1.332 ms</text>
-</svg>
-              <figcaption>Average of five timed trials at each size.</figcaption>
-            </figure>
-          </article>
-          <article class="graph-card">
-            <h3 class="mini-heading">Comparisons and swaps</h3>
-            <p class="graph-subtitle">Heap Sort · Average operations</p>
-            <figure class="metric-figure">
-<svg viewBox="0 0 740 345" role="img" aria-labelledby="operations-title operations-desc">
-<title id="operations-title">Heap Sort comparisons and swaps</title>
-<desc id="operations-desc">Input sizes 100, 1000, and 10000 games. Average number of operations.</desc>
-<text x="90" y="25" class="plot-text">Operations</text>
-<line x1="90" y1="272.0" x2="680" y2="272.0" class="grid-line"/>
-<text x="76" y="277.0" class="plot-text" text-anchor="end">0</text>
-<line x1="90" y1="228.0" x2="680" y2="228.0" class="grid-line"/>
-<text x="76" y="233.0" class="plot-text" text-anchor="end">50k</text>
-<line x1="90" y1="184.0" x2="680" y2="184.0" class="grid-line"/>
-<text x="76" y="189.0" class="plot-text" text-anchor="end">100k</text>
-<line x1="90" y1="140.0" x2="680" y2="140.0" class="grid-line"/>
-<text x="76" y="145.0" class="plot-text" text-anchor="end">150k</text>
-<line x1="90" y1="96.0" x2="680" y2="96.0" class="grid-line"/>
-<text x="76" y="101.0" class="plot-text" text-anchor="end">200k</text>
-<line x1="90" y1="52.0" x2="680" y2="52.0" class="grid-line"/>
-<text x="76" y="57.0" class="plot-text" text-anchor="end">250k</text>
-<line x1="90" y1="52" x2="90" y2="272" class="axis"/>
-<line x1="90" y1="272" x2="680" y2="272" class="axis"/>
-<line x1="118.0" y1="272" x2="118.0" y2="277" class="axis"/>
-<text x="118.0" y="300" class="plot-text" text-anchor="middle">100</text>
-<line x1="385.0" y1="272" x2="385.0" y2="277" class="axis"/>
-<text x="385.0" y="300" class="plot-text" text-anchor="middle">1,000</text>
-<line x1="656.0" y1="272" x2="656.0" y2="277" class="axis"/>
-<text x="656.0" y="300" class="plot-text" text-anchor="middle">10,000</text>
-<text x="386" y="339" class="plot-text" text-anchor="middle">Input size (log scale)</text>
-<polyline points="118.0,271.1 385.0,257.2 656.0,65.0" class="line-compare"/>
-<circle cx="118.0" cy="271.1" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>1030.000000 operations</title></circle>
-<circle cx="385.0" cy="257.2" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>16822.200000 operations</title></circle>
-<circle cx="656.0" cy="65.0" r="6" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"><title>235264.800000 operations</title></circle>
-<polyline points="118.0,271.5 385.0,264.0 656.0,162.8" class="line-swaps"/>
-<circle cx="118.0" cy="271.5" r="6" fill="var(--gold)" stroke="var(--surface)" stroke-width="3"><title>581.200000 operations</title></circle>
-<circle cx="385.0" cy="264.0" r="6" fill="var(--gold)" stroke="var(--surface)" stroke-width="3"><title>9045.800000 operations</title></circle>
-<circle cx="656.0" cy="162.8" r="6" fill="var(--gold)" stroke="var(--surface)" stroke-width="3"><title>124073.200000 operations</title></circle>
-</svg>
-              <figcaption class="graph-legend"><span><i class="compare"></i>Comparisons</span><span><i class="swaps"></i>Swaps</span></figcaption>
-            </figure>
-          </article>
-        </div>
-        <div class="benchmark-summary">
-          <p><strong>Note:</strong> These are preliminary results from one local run of the Java program. The full dataset passed the sorting check. Final comparison with Insertion Sort and the third algorithm is still pending.</p>
-        </div>
-      </section>
+<section class="section" id="complexity">
+<div class="section-head"><h2>Complexity</h2><span class="section-kicker">Time and memory</span></div>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Algorithm</th><th>Best time</th><th>Average time</th><th>Worst time</th><th>Extra space</th></tr></thead>
+<tbody>
+<tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+<tr><td>Heap Sort</td><td>Θ(n)*</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td></tr>
+<tr><td>Bucket Sort (Python)</td><td>To verify</td><td>To verify</td><td>To verify</td><td>To verify</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin-top:13px">*Our iterative Heap Sort can take Θ(n) on special inputs such as equal sales values. Space refers to the sort, not dataset loading. Bucket Sort depends on its Python implementation.</p>
+</section>
 
-      <section id="demo" class="section">
-        <div class="section-head"><h2>Sorting Demo</h2><span class="section-kicker">Sample records from our CSV</span></div>
-        <p>Click a sorting method to see the games in order.</p>
-        <div class="demo-controls">
-          <button type="button" id="shuffle-demo" class="demo-button ghost">Shuffle games</button>
-          <button type="button" id="insertion-demo" class="demo-button">Insertion Sort</button>
-          <button type="button" id="heap-demo" class="demo-button">Heap Sort</button>
-        </div>
-        <p id="demo-status" class="demo-status" aria-live="polite">Ready to sort.</p>
-        <div class="demo-grid">
-          <div class="demo-panel">
-            <h3 class="mini-heading">Global sales</h3>
-            <div id="demo-bars" class="demo-list" aria-label="Game sales chart"></div>
-          </div>
-          <div class="demo-steps">
-            <h3 class="mini-heading">How to use</h3>
-            <p>1. Shuffle the games.</p>
-            <p>2. Choose Insertion Sort or Heap Sort.</p>
-            <p>3. See the games from highest to lowest sales.</p>
-          </div>
-        </div>
-      </section>
+<section class="section" id="results">
+<div class="section-head"><h2>Benchmark Results</h2><span class="section-kicker">Java verification runs</span></div>
+<p>We tested Insertion Sort and Heap Sort with 100, 1,000, 10,000, and 16,640 games. Each value is the average of five runs.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Games</th><th>Insertion Sort (ms)</th><th>Heap Sort (ms)</th><th>Bucket Sort (ms)</th></tr></thead>
+<tbody>
+<tr><th scope="row">100</th><td>0.203</td><td>0.018</td><td>—</td></tr>
+<tr><th scope="row">1,000</th><td>2.256</td><td>0.106</td><td>—</td></tr>
+<tr><th scope="row">10,000</th><td>50.586</td><td>1.373</td><td>—</td></tr>
+<tr><th scope="row">16,640</th><td>160.746</td><td>2.545</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
 
-      <section id="technologies" class="section">
-        <div class="section-head"><h2>Technologies</h2><span class="section-kicker">Tools used</span></div>
-        <div class="tech-list">
-          <div class="tech"><span>JV</span>Java</div>
-          <div class="tech"><span>H5</span>HTML &amp; CSS</div>
-          <div class="tech"><span>JS</span>JavaScript</div>
-          <div class="tech"><span>GH</span>GitHub</div>
-          <div class="tech"><span>GP</span>GitHub Pages</div>
-        </div>
-      </section>
+<div class="results-figures">
+<figure class="graph-card">
+<h3 class="mini-heading">Execution time</h3>
+<img alt="Runtime comparison graph showing Insertion Sort and Heap Sort across four input sizes. The vertical axis uses a logarithmic scale." class="graph-image" loading="lazy" src="figures/runtime_comparison.png"/>
+<figcaption>Average sorting time in milliseconds. The vertical axis uses a log scale so both lines are visible.</figcaption>
+</figure>
 
-      <section id="team" class="section">
-        <div class="section-head"><h2>Team</h2><span class="section-kicker">CPS 3440</span></div>
-        <div class="team">
-          <article class="member"><span class="avatar">AL</span><h3>Alessandro</h3></article>
-          <article class="member"><span class="avatar">AN</span><h3>Andy</h3></article>
-          <article class="member"><span class="avatar">GI</span><h3>Gianni</h3></article>
-          <article class="member"><span class="avatar">MA</span><h3>Makayla</h3></article>
-        </div>
-        <p class="note" style="margin-top:17px">Individual contributions will be added before the final submission.</p>
-      </section>
+<figure class="graph-card">
+<h3 class="mini-heading">Number of comparisons</h3>
+<img alt="Comparison counts for Java Insertion Sort and Heap Sort with 100, 1000, 10000 and 16640 game records." class="graph-image" loading="lazy" src="figures/comparisons_comparison.png"/>
+<figcaption>Average comparisons. These counts come from the Java programs.</figcaption>
+</figure>
+</div>
 
-      <section id="resources" class="section">
-        <div class="section-head"><h2>Resources</h2><span class="section-kicker">Project files and links</span></div>
-        <div class="resource-item"><strong>GitHub repository</strong><span>Link to be added</span></div>
-        <div class="resource-item"><strong>Technical paper</strong><span>Link to be added</span></div>
-        <div class="resource-item"><strong>Presentation</strong><span>Link to be added</span></div>
-      </section>
-    </main>
-    <footer>
-      <a href="#home">Back to top ↑</a>
-      <div>CPS 3440 · Algorithm Engineering Portfolio · Fall 2026</div>
-    </footer>
-  </div>
+<div class="benchmark-summary">
+<p>These are preliminary results from saved Java verification runs on Linux with OpenJDK 21. The results from our group's paper came from a different run. We still need the Python Bucket Sort data for the final comparison. <a href="results/java_verification.csv">View the recorded values</a>.</p>
+</div>
+</section>
 
-  <script>
+<section class="section" id="demo">
+<div class="section-head"><h2>Sorting Demo</h2><span class="section-kicker">Interactive sample</span></div>
+<p>Click a sorting method to see the games in order.</p>
+<div class="demo-controls">
+<button class="demo-button ghost" id="shuffle-demo" type="button">Shuffle games</button>
+<button class="demo-button" id="insertion-demo" type="button">Insertion Sort</button>
+<button class="demo-button" id="heap-demo" type="button">Heap Sort</button>
+</div>
+<p aria-live="polite" class="demo-status" id="demo-status">Ready to sort.</p>
+<div class="demo-grid">
+<div class="demo-panel">
+<h3 class="mini-heading">Global sales</h3>
+<div aria-label="Game sales chart" class="demo-list" id="demo-bars"></div>
+</div>
+<div class="demo-steps">
+<h3 class="mini-heading">How to use</h3>
+<p>1. Shuffle the games.</p>
+<p>2. Choose Insertion Sort or Heap Sort.</p>
+<p>3. See the games from highest to lowest sales.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="technologies">
+<div class="section-head"><h2>Technologies</h2><span class="section-kicker">Tools used</span></div>
+<div class="tech-list">
+<div class="tech"><span>JV</span>Java</div>
+<div class="tech"><span>H5</span>HTML &amp; CSS</div>
+<div class="tech"><span>JS</span>JavaScript</div>
+<div class="tech"><span>GH</span>GitHub</div>
+<div class="tech"><span>GP</span>GitHub Pages</div>
+<div class="tech"><span>PY</span>Python</div>
+</div>
+</section>
+
+<section class="section" id="team">
+<div class="section-head"><h2>Team</h2><span class="section-kicker">CPS 3440</span></div>
+<div class="team">
+<article class="member"><span class="avatar">AL</span><h3>Alessandro</h3></article>
+<article class="member"><span class="avatar">AN</span><h3>Andy</h3></article>
+<article class="member"><span class="avatar">GI</span><h3>Gianni</h3></article>
+<article class="member"><span class="avatar">MA</span><h3>Makayla</h3></article>
+</div>
+<p class="note" style="margin-top:17px">See CONTRIBUTIONS.md in the repository for team responsibilities.</p>
+</section>
+
+<section class="section" id="resources">
+<div class="section-head"><h2>Resources</h2><span class="section-kicker">Project links</span></div>
+<div class="resource-item"><strong>GitHub repository</strong><a href="https://github.com/Thamyrx/CPS3440-Project" rel="noopener noreferrer" target="_blank">View source code</a></div>
+<div class="resource-item"><strong>GitHub Pages website</strong><a href="https://thamyrx.github.io/CPS3440-Project/" rel="noopener noreferrer" target="_blank">Open website</a></div>
+<div class="resource-item"><strong>Technical paper</strong><a href="https://docs.google.com/document/d/1k1unTnc7_C8-izOH7smAMdnRL6yeVNHqb5vJjyCIwc0/edit?tab=t.0" rel="noopener noreferrer" target="_blank">Open Google Doc</a></div>
+<div class="resource-item"><strong>Presentation</strong><a href="https://kean0-my.sharepoint.com/:p:/g/personal/sanchezales_kean_edu/IQDkn4p2b89pRZNX-5xj58FeATGMIIOFww7TJ8L9PxTMYlQ?e=a0Utbu" rel="noopener noreferrer" target="_blank">Open slides</a></div>
+<div class="resource-item"><strong>Benchmark data</strong><a href="results/java_verification.csv">View Java results CSV</a></div>
+</section>
+
+</main>
+<footer>
+<a href="#home">Back to top ↑</a>
+<div>CPS 3440 · Algorithm Engineering Portfolio · Fall 2026</div>
+</footer>
+</div>
+
+<script>
     (() => {
       const $ = (selector) => document.querySelector(selector);
       const links = [...document.querySelectorAll('nav a')];
@@ -636,11 +596,13 @@ SWAP(games, a, b)
       let savedTheme = null;
       try { savedTheme = localStorage.getItem('theme'); } catch (error) {}
       root.dataset.theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
       function updateThemeLabel() {
         const dark = root.dataset.theme === 'dark';
         $('#theme').textContent = dark ? 'Light mode' : 'Dark mode';
         $('#theme').setAttribute('aria-pressed', String(dark));
       }
+
       $('#theme').addEventListener('click', () => {
         root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem('theme', root.dataset.theme); } catch (error) {}
@@ -651,104 +613,161 @@ SWAP(games, a, b)
       // Highlight the section being viewed and update scroll progress.
       let currentIndex = -1;
       let ticking = false;
+
       function updateScroll() {
         const viewPosition = window.scrollY + 120;
         let current = 0;
+
         sections.forEach((section, index) => {
           if (section && section.offsetTop <= viewPosition) current = index;
         });
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = links.length - 1;
+
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          current = links.length - 1;
+        }
+
         if (current !== currentIndex) {
           currentIndex = current;
           links.forEach((link, index) => link.classList.toggle('active', current === index));
           const active = links[current];
-          if (active) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - bar.offsetLeft - bar.clientWidth / 2 + active.offsetWidth / 2; }
+
+          if (active) {
+            const bar = active.parentElement;
+            bar.scrollLeft = active.offsetLeft - bar.offsetLeft - bar.clientWidth / 2 + active.offsetWidth / 2;
+          }
         }
+
         const max = document.documentElement.scrollHeight - window.innerHeight;
         $('#progress').style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
         ticking = false;
       }
-      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); } }, {passive:true});
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScroll);
+        }
+      }, {passive:true});
       updateScroll();
 
       // The sorting demo uses game records from our uploaded CSV.
-      const originalGames = [{"name": "Wii Sports", "sales": 82.74}, {"name": "Animal Crossing: New Horizons", "sales": 50.29}, {"name": "Super Mario Bros.", "sales": 40.24}, {"name": "Mario Kart Wii", "sales": 35.82}, {"name": "Pokemon Red/Pokemon Blue", "sales": 31.37}, {"name": "Tetris", "sales": 30.26}, {"name": "New Super Mario Bros.", "sales": 30.01}];
+      const originalGames = [
+        {"name": "Wii Sports", "sales": 82.74},
+        {"name": "Animal Crossing: New Horizons", "sales": 50.29},
+        {"name": "Super Mario Bros.", "sales": 40.24},
+        {"name": "Mario Kart Wii", "sales": 35.82},
+        {"name": "Pokemon Red/Pokemon Blue", "sales": 31.37},
+        {"name": "Tetris", "sales": 30.26},
+        {"name": "New Super Mario Bros.", "sales": 30.01}
+      ];
+
       let demoGames = [];
+
       function drawDemo() {
         const container = $('#demo-bars');
         container.replaceChildren();
         const maxSale = Math.max(...originalGames.map(game => game.sales));
+
         demoGames.forEach(game => {
           const item = document.createElement('div');
           const header = document.createElement('div');
           header.className = 'demo-item-header';
+
           const name = document.createElement('span');
           name.textContent = game.name;
+
           const sales = document.createElement('strong');
           sales.textContent = game.sales.toFixed(2) + 'M';
+
           header.append(name, sales);
+
           const track = document.createElement('div');
           track.className = 'demo-track';
+
           const fill = document.createElement('div');
           fill.className = 'demo-fill';
           fill.style.width = (100 * game.sales / maxSale).toFixed(2) + '%';
+
           track.appendChild(fill);
           item.append(header, track);
           container.appendChild(item);
         });
       }
+
       function shuffleGames() {
         demoGames = originalGames.map(game => ({...game}));
+
         for (let i = demoGames.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [demoGames[i], demoGames[j]] = [demoGames[j], demoGames[i]];
         }
+
         $('#demo-status').textContent = 'Games shuffled.';
         drawDemo();
       }
+
       function insertionSort(games) {
         for (let i = 1; i < games.length; i++) {
           const key = games[i];
           let j = i - 1;
+
           while (j >= 0 && games[j].sales < key.sales) {
             games[j + 1] = games[j];
             j--;
           }
+
           games[j + 1] = key;
         }
       }
+
       function heapify(games, size, rootIndex) {
         while (true) {
           let smallest = rootIndex;
           const left = 2 * rootIndex + 1;
           const right = 2 * rootIndex + 2;
-          if (left < size && games[left].sales < games[smallest].sales) smallest = left;
-          if (right < size && games[right].sales < games[smallest].sales) smallest = right;
+
+          if (left < size && games[left].sales < games[smallest].sales) {
+            smallest = left;
+          }
+
+          if (right < size && games[right].sales < games[smallest].sales) {
+            smallest = right;
+          }
+
           if (smallest === rootIndex) return;
+
           [games[smallest], games[rootIndex]] = [games[rootIndex], games[smallest]];
           rootIndex = smallest;
         }
       }
+
       function heapSort(games) {
-        for (let i = Math.floor(games.length/2) - 1; i >= 0; i--) heapify(games,games.length,i);
+        for (let i = Math.floor(games.length / 2) - 1; i >= 0; i--) {
+          heapify(games, games.length, i);
+        }
+
         for (let end = games.length - 1; end > 0; end--) {
-          [games[0],games[end]] = [games[end],games[0]];
-          heapify(games,end,0);
+          [games[0], games[end]] = [games[end], games[0]];
+          heapify(games, end, 0);
         }
       }
+
       $('#shuffle-demo').addEventListener('click', shuffleGames);
+
       $('#insertion-demo').addEventListener('click', () => {
         insertionSort(demoGames);
         $('#demo-status').textContent = 'Sorted with Insertion Sort.';
         drawDemo();
       });
+
       $('#heap-demo').addEventListener('click', () => {
         heapSort(demoGames);
         $('#demo-status').textContent = 'Sorted with Heap Sort.';
         drawDemo();
       });
+
       shuffleGames();
     })();
-  </script>
+</script>
 </body>
 </html>

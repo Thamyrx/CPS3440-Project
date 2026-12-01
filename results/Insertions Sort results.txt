@@ -1,0 +1,22 @@
+Records loaded: 16640
+
+Insertion Sort benchmark (5 trials per size)
+Records    Average ms      Avg comparisons    Avg shifts     
+100        0.203286        2559.4             2464.6         
+1000       2.255843        247724.6           246732.6       
+10000      50.586419       24499426.6         24489437.4     
+16640      160.746259      67981725.6         67965097.2     
+
+Top 10 games by global sales:
+ 1. Wii Sports - 82.74 million
+ 2. Animal Crossing: New Horizons - 50.29 million
+ 3. Super Mario Bros. - 40.24 million
+ 4. Cyberpunk 2077 - 40.00 million
+ 5. Hogwarts Legacy - 40.00 million
+ 6. Super Smash Bros. Ultimate - 38.50 million
+ 7. The Legend of Zelda: Breath of the Wild - 36.00 million
+ 8. Mario Kart Wii - 35.82 million
+ 9. Wii Sports Resort - 33.00 million
+10. Pokemon Red/Pokemon Blue - 31.37 million
+
+All sorting checks passed.

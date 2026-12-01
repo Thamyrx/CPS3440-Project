@@ -1,0 +1,24 @@
+Records loaded: 16640
+
+Heap sort benchmark
+Average of 5 trials per size
+Records    Average ms      Avg comparisons    Avg swaps      
+100        0.017548        1030.0             581.2          
+1000       0.105773        16822.2            9045.8         
+10000      1.373373        235264.8           124073.2       
+16640      2.545113        414743.6           217992.2       
+
+Top 10 records by global sales
+No.   Game                                          Platform   Global Sales
+1     Wii Sports                                    Wii        82.74
+2     Animal Crossing: New Horizons                 Switch     50.29
+3     Super Mario Bros.                             NES        40.24
+4     Cyberpunk 2077                                PC         40.00
+5      Hogwarts Legacy                              PC         40.00
+6     Super Smash Bros. Ultimate                    Switch     38.50
+7     The Legend of Zelda: Breath of the Wild       Switch     36.00
+8     Mario Kart Wii                                Wii        35.82
+9     Wii Sports Resort                             Wii        33.00
+10    Pokemon Red/Pokemon Blue                      GB         31.37
+
+All sorting checks passed.

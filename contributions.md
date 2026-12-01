@@ -11,6 +11,7 @@ This project was completed by four team members. We worked on different parts of
 - Organized the GitHub repository and its folders.
 - Created and updated the README documentation.
 - Worked on Heap Sort in Java and its complexity analysis.
+- worked on technical paper.
 - Added benchmark tables, graphs, and visualizations to the website.
 
 ## Andy Espinosa
@@ -19,16 +20,20 @@ This project was completed by four team members. We worked on different parts of
 - Collected and organized benchmark results.
 - Worked on the technical paper.
 - Helped prepare the presentation slides.
+  GitHub:  https://github.com/Monto816/AnalysisAlgorithm_GroupProject_Game_reccomendations
+
 
 ## Makayla Hall
 
 - Worked on Bucket Sort using Python.
 - Tested Bucket Sort with the video game sales dataset.
 - Worked on the Bucket Sort benchmark results.
+- Worked on the technical paper.
+  GitHub:  https://github.com/makaylagit/l
 
 ## Gianni Rivera
 
-- Contribution details will be added after confirmation.
+-
 
 ## Teamwork
 

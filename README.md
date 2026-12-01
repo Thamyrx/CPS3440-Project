@@ -112,7 +112,7 @@ Our local runtime experiment used five trials per input size, three warm-up runs
 | 10,000 | 24,485,935.2 | 124,073.2 | 15,835,074.1 |
 | 16,640 | 67,668,665.8 | 217,992.2 | 44,989,096.6 |
 
-![Shifts and Swaps Comparison](figures/movements_comparison.png)
+![Shifts and Swaps Comparison](figures/Movements_comparison.png)
 
 ### Results Analysis
 
